@@ -1,0 +1,15 @@
+{% if site.showcase.size > 0 %}
+<section class="band" id="community" style="padding-top:0">
+ <div class="wrap">
+  <h2>Built with AnkusDrive</h2>
+  <p class="lede">Work shared by people using AnkusDrive. <a href="https://github.com/gchen19/ankusdrive.com/blob/main/CONTRIBUTING.md">Add yours</a>.</p>
+  <div class="showcase">
+  {% assign items = site.showcase | sort: "date" | reverse %}{% for s in items %}
+   <article>{% if s.image %}<img src="{{ s.image | relative_url }}" alt="{{ s.title | escape }}" loading="lazy">{% endif %}
+    <h3>{% if s.link %}<a href="{{ s.link }}">{{ s.title | escape }}</a>{% else %}{{ s.title | escape }}{% endif %}</h3>
+    <p>{{ s.summary | escape }}</p><p>By {{ s.author | escape }}</p></article>
+  {% endfor %}
+  </div>
+ </div>
+</section>
+{% endif %}

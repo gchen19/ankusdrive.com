@@ -1,0 +1,284 @@
+---
+layout: default
+---
+<header class="band hero">
+ <div class="wrap">
+  <nav>
+   <a class="brand" href="#top"><img src="assets/icon-dark.svg" alt="">AnkusDrive</a>
+   <a class="l" href="#examples">Examples</a>
+   <a class="l" href="#tools">Tools</a>
+   <a class="l" href="#results">Results</a>
+   <a class="l" href="#install">Install</a>
+   <a class="l" href="#get">Get it</a>
+   <a class="l" href="#blog">Blog</a>
+   <a class="l" href="https://github.com/gchen19/AnkusDrive">GitHub</a>
+  </nav>
+  <div class="top" id="top">
+   <div>
+    <h1>Drive FreeCAD from an agent</h1>
+    <p class="lede">AnkusDrive is a CLI and MCP server that wraps FreeCAD's Python API in 280+ typed tools, so Claude or any MCP client can model parts, make drawings and run FEM and multiphysics simulation without clicking through the GUI.</p>
+    <div class="cmd"><code id="c-hero">pipx install ankusdrive</code><button class="copy" data-copy="c-hero">Copy</button></div>
+    <div class="ctas">
+     <a class="btn p" href="#install">Install guide</a>
+     <a class="btn s" href="https://github.com/gchen19/AnkusDrive">View on GitHub</a>
+    </div>
+    <div class="facts">
+     <div><b><a href="{{ site.data.release.url }}" style="color:inherit;text-decoration:none">v{{ site.data.release.version }}</a></b><span>Latest release{% if site.data.release.date and site.data.release.date != "" %}, {{ site.data.release.date | date: "%-d %b %Y" }}{% endif %}</span></div>
+     <div><b>Apache-2.0</b><span>Open source</span></div>
+     <div><b>Mac, Linux, Windows</b><span>FreeCAD 1.1</span></div>
+    </div>
+   </div>
+   <div>
+    <div class="sheet" aria-label="Example session: a mounting plate modeled by an agent">
+     <div class="frame">
+      <div class="prompt"><span class="who">Q</span><span>Create a 60 × 40 × 10 mm mounting plate with four 5.5 mm through-holes, each 5 mm in from the nearest two edges. Confirm it's a single watertight solid, then give me its volume and its mass in aluminum.</span></div>
+      <div class="field">
+       <ol class="log">
+        <li>new_document</li>
+        <li>add_primitive box</li>
+        <li>add_primitive cyl ×4</li>
+        <li>boolean_op cut</li>
+        <li class="ok">check_shape</li>
+        <li class="ok">mass_properties</li>
+       </ol>
+       <div class="fig" id="plate"></div>
+      </div>
+      <div class="tb">
+       <div><span>Part</span><b>Mounting plate</b></div>
+       <div><span>Check</span><b>Watertight solid</b></div>
+       <div><span>Volume</span><b>23,049.7 mm³</b></div>
+       <div><span>Mass, Al 2.70 g/cm³</span><b>62.2 g</b></div>
+      </div>
+     </div>
+    </div>
+    <p class="sheetnote">Example 1 from the reviewer guide. The same scenario runs against the real server and FreeCAD on every change.</p>
+   </div>
+  </div>
+ </div>
+</header>
+
+<section class="band" id="examples">
+ <div class="wrap">
+  <h2>Ask in plain words, get checked engineering back</h2>
+  <p class="lede">The agent picks the tools; AnkusDrive returns structured results and the gates that say whether the answer holds. Three scenarios, with the results the automated test expects.</p>
+  <div class="ex">
+   <article class="card">
+    <svg class="d" viewBox="0 0 300 120" aria-hidden="true"><g stroke="var(--ink)" fill="none" stroke-width="1.6"><path d="M70 60 150 25 250 50 170 90Z" fill="color-mix(in srgb,var(--teal) 10%,transparent)"/><path d="M70 60v14l100 30V90M170 104l80-40V50"/></g><g fill="var(--paper)" stroke="var(--ink)" stroke-width="1.4"><ellipse cx="92" cy="58" rx="7" ry="3.5"/><ellipse cx="150" cy="33" rx="7" ry="3.5"/><ellipse cx="228" cy="52" rx="7" ry="3.5"/><ellipse cx="168" cy="81" rx="7" ry="3.5"/></g></svg>
+    <h3>Model a part and check it</h3>
+    <blockquote>Mounting plate with four M5 clearance holes. Confirm one watertight solid, then volume and mass in aluminum.</blockquote>
+    <div class="res">
+     <div><span>Solid check</span><b>Watertight</b></div>
+     <div><span>Volume</span><b>≈ 23,049.7 mm³</b></div>
+     <div><span>Mass (2.70 g/cm³)</span><b>≈ 62.2 g</b></div>
+    </div>
+    <p class="tools mono">new_document, add_primitive, boolean_op, check_shape, mass_properties</p>
+   </article>
+   <article class="card">
+    <svg class="d" viewBox="0 0 300 120" aria-hidden="true"><path d="M30 18v84" stroke="var(--ink)" stroke-width="2"/><g stroke="var(--soft)" stroke-width="1">
+     <path d="M30 26l-10 10M30 40l-10 10M30 54l-10 10M30 68l-10 10M30 82l-10 10"/></g><rect x="30" y="44" width="220" height="14" fill="color-mix(in srgb,var(--ink) 12%,transparent)" stroke="var(--ink)" stroke-width="1.4"/><path d="M30 51Q160 53 250 76" fill="none" stroke="var(--teal)" stroke-width="2.4" stroke-dasharray="6 4"/><path d="M262 16v52" stroke="var(--flag)" stroke-width="2"/><path d="M256 60l6 10 6-10z" fill="var(--flag)"/><text x="270" y="30" font-size="14" fill="var(--ink)" font-family="Inter">100 N</text></svg>
+    <h3>Structural FEM, against theory</h3>
+    <blockquote>Steel cantilever, 100 mm long, 10 × 10 mm section, 100 N at the tip, second-order elements. Compare with Euler–Bernoulli.</blockquote>
+    <div class="res">
+     <div><span>Tip displacement</span><span><b>0.1907 mm</b> <em>theory 0.1905</em></span></div>
+     <div><span>Max von Mises</span><span><b>59.7 MPa</b> <em>theory 60</em></span></div>
+    </div>
+    <p class="tools mono">fem_new_analysis, fem_set_material, fem_add_constraint, fem_mesh, fem_run, fem_results</p>
+   </article>
+   <article class="card">
+    <svg class="d" viewBox="0 0 300 120" aria-hidden="true"><rect x="8" y="6" width="284" height="108" fill="none" stroke="var(--ink)" stroke-width="1.4"/><g fill="none" stroke="var(--ink)" stroke-width="1.4"><rect x="34" y="62" width="96" height="16"/><rect x="34" y="20" width="96" height="34"/><rect x="140" y="20" width="26" height="34"/></g><g fill="none" stroke="var(--flag)" stroke-width="1.6"><circle cx="44" cy="29" r="4"/><circle cx="120" cy="29" r="4"/><circle cx="44" cy="45" r="4"/><circle cx="120" cy="45" r="4"/></g><path d="M34 92h96M34 88v8M130 88v8" stroke="var(--teal)" stroke-width="1.4"/><text x="72" y="108" font-size="12" fill="var(--teal)" font-family="Inter">60</text><rect x="196" y="78" width="90" height="30" fill="none" stroke="var(--ink)" stroke-width="1"/><text x="204" y="97" font-size="11" fill="var(--ink)" font-family="Inter">Rev A</text></svg>
+    <h3>A drawing, and an honest gate</h3>
+    <blockquote>Three views, overall dimensions, title block, DXF to my Desktop. Then: is it complete enough to make the part?</blockquote>
+    <div class="res">
+     <div><span>DXF export</span><b>3 views, overall dims</b></div>
+     <div><span>drawing_gate</span><b class="flag">Fails, correctly</b></div>
+     <div><span>Reported missing</span><b>Hole size and positions</b></div>
+    </div>
+    <p class="tools mono">make_drawing_page, add_projection_group, set_title_block, export_drawing, drawing_gate</p>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="tools" style="padding-top:0">
+ <div class="wrap">
+  <h2>280+ tools, from a sketch to a release package</h2>
+  <p class="lede">Every tool has validated parameters and returns JSON. Geometry tools hand back stable handles like <code>pad_1</code> that later calls reference.</p>
+  <div class="caps">
+   <div><h3>Parametric modeling</h3><p>Sketches, constraints and the full PartDesign feature set.</p><code>make_sketch, pad, pocket, revolve, loft, sweep, hole</code></div>
+   <div><h3>Standard components</h3><p>Gears, racks, springs, fasteners, bearings and threads, plus catalog sizes you can actually buy.</p><code>add_gear, add_fastener, catalog_nearest</code></div>
+   <div><h3>Measure and inspect</h3><p>Distances, clearances, interference and shape validity, on stable face and edge tags.</p><code>measure_distance, min_clearance, check_shape</code></div>
+   <div><h3>Technical drawings</h3><p>Headless TechDraw with views, dimensions, GD&amp;T and title blocks, exported to PDF, SVG or DXF.</p><code>add_projection_group, add_gdt_callout, drawing_gate</code></div>
+   <div><h3>FEM</h3><p>Static, modal, buckling, thermal and nonlinear analysis with CalculiX or Elmer.</p><code>fem_mesh, fem_modal, fem_run_submit, fem_result_probe</code></div>
+   <div><h3>Hand-calcs and oracles</h3><p>Machine elements, structural, fatigue, thermal and tolerance checks to sanity-test a solve.</p><code>bearing_life, bolted_joint_check, tolerance_stackup</code></div>
+   <div><h3>Multiphysics simulation</h3><p>CFD, conjugate heat transfer, EM, acoustics, FSI, molding, impact, DEM, optics and multibody, as async jobs.</p><code>cfd_external_flow_submit, em_fullwave_submit, job_result</code></div>
+   <div><h3>Specs and optimization</h3><p>Declare a performance spec, sweep a design space, or optimize until every constraint is proven.</p><code>declare_performance, study_submit, optimize_submit</code></div>
+   <div><h3>Manufacturability and cost</h3><p>DFM, molding, sheet metal, CNC time and tolerance-to-cost checks.</p><code>dfm_check, sheet_flat_export, cnc_time_estimate</code></div>
+   <div><h3>Design control</h3><p>Part numbers, recipes, variant families, lifecycle, ECOs and versioned interfaces.</p><code>items_new, family_materialize, eco_create</code></div>
+   <div><h3>Release packages</h3><p>STEP, drawings, BOM and inspection package with a checksummed manifest, gated before anything is written.</p><code>release_package, fai_report, bom_extract</code></div>
+   <div><h3>Rendering and review</h3><p>Multi-view and photoreal renders, plus an opt-in second opinion from Claude's vision.</p><code>render_views, render_photoreal, visual_review</code></div>
+  </div>
+  <div class="layers">
+   <div><h3>Typed MCP tools</h3><p>The everyday path. Grouped into toolsets you can switch on and off to save context.</p></div>
+   <div><h3>Property reflection</h3><p><code>get_object</code> and <code>set_property</code> reach any property a typed tool doesn't expose.</p></div>
+   <div><h3>run_script</h3><p>The escape hatch to the whole FreeCAD API. Off by default in the Claude Desktop extension.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band gal" id="gallery">
+ <div class="wrap">
+  <div class="ghead">
+   <div>
+    <h2>Solvers standing next to their oracle</h2>
+    <p class="lede">Each animation is real exported geometry with the closed-form or published answer drawn on the same frame. Every one is regenerated by a script in the repo.</p>
+   </div>
+   <div class="arrows"><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></div>
+  </div>
+  <div class="strip" id="strip" tabindex="0" aria-label="Showcase gallery"></div>
+ </div>
+</section>
+
+<section class="band" id="results">
+ <div class="wrap">
+  <h2>Built with AnkusDrive</h2>
+  <p class="lede">A whole instrument, designed by an agent driving FreeCAD headless and checked in the CAD before anything was printed.</p>
+  <div class="case">
+   <div>
+    <figure class="viewer">
+     <div class="main"><img id="cv-img" src="assets/imager-assembled.jpg" alt="Rendered incubator imager, assembled"></div>
+     <figcaption id="cv-cap">Assembled: the plate in its nest on the XY stage, the LED arm over the optical axis, the looms under the deck.</figcaption>
+    </figure>
+    <div class="thumbs" id="cv-thumbs"></div>
+   </div>
+   <div>
+    <div class="kicker">Case study · design package rev 0.3</div>
+    <h3>Incubator Imager</h3>
+    <p>A printable well-plate imager that sits on one shelf of a CO₂ incubator. The plate moves on an XY stage while the optics stay fixed, and every hour it images each well of a 6-, 24- or 96-well plate.</p>
+    <div class="stats">
+     <div><b>3.77 × 2.83 mm</b><span>field at 4×, one per 96 well</span></div>
+     <div><b>1.86 µm/px</b><span>2 × 2 binned</span></div>
+     <div><b>6.5 min</b><span>per 96-well plate, 5 images per well</span></div>
+     <div><b>295 × 260 × 157 mm</b><span>envelope, fits one shelf</span></div>
+    </div>
+    <ul class="checks">
+     <li><span><b>One parametric FreeCAD script, run headless.</b> 46 bodies, 15 printed parts, and every screw and heat-set insert placed in the model.</span></li>
+     <li><span><b>0 interferences, 0 in the light path.</b> Eight stage, focus, slider and plate configurations were checked pairwise, and against the imaging bundle and illumination hull.</span></li>
+     <li><span><b>The sweeps changed the design.</b> Y travel dropped to ±34 mm because the nest's ledge vignetted the field at ±37, and the leadscrew moved outboard after its nut crossed the objective.</span></li>
+     <li><span><b>Assembly drawn step by step from the same model,</b> and rendered in Blender Cycles.</span></li>
+    </ul>
+    <p class="src">From the imager's design package. The CAD source and build files aren't published.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="install">
+ <div class="wrap">
+  <h2>Install in about five minutes</h2>
+  <p class="lede">FreeCAD is the only thing you install separately. CalculiX and gmsh ship inside every FreeCAD install, so CAD and structural FEM work out of the box.</p>
+  <div class="inst">
+   <ol class="steps">
+    <li><h3>Install FreeCAD 1.1</h3><p>From <a href="https://www.freecad.org/">freecad.org</a>, into its default location. AnkusDrive finds it on each OS; set <code>ANKUSDRIVE_FREECADCMD</code> if yours lives elsewhere.</p></li>
+    <li><h3>Install AnkusDrive</h3><p>Python 3.10 to 3.14.</p><pre id="c-pip">pipx install ankusdrive      <span class="c"># or: pip install ankusdrive</span></pre></li>
+    <li><h3>Check it can reach FreeCAD</h3><pre>ankusdrive ping     <span class="c"># → </span><span class="o">ping=pong freecad=1.1.1</span>
+ankusdrive doctor   <span class="c"># per-item checklist with the fix for each</span></pre></li>
+    <li><h3>Add it to your MCP host</h3><p>Pick your client. After a restart you'll see the <code>ankusdrive__*</code> tools.</p></li>
+   </ol>
+   <div>
+    <div class="tabs" role="tablist">
+     <button role="tab" aria-selected="true" data-t="desktop">Claude Desktop</button>
+     <button role="tab" aria-selected="false" data-t="code">Claude Code</button>
+     <button role="tab" aria-selected="false" data-t="other">Cursor and others</button>
+     <button role="tab" aria-selected="false" data-t="win">Windows</button>
+    </div>
+    <div class="panel" data-p="desktop">
+     <h3>One click</h3>
+     <p>Download <code>ankusdrive-&lt;version&gt;.mcpb</code> from the <a href="https://github.com/gchen19/AnkusDrive/releases/latest">latest release</a> and open it. Claude Desktop sets up Python with uv, so no pipx step. FreeCAD 1.1 is still needed; leave the FreeCAD path field empty unless auto-discovery misses it.</p>
+     <h3>Or edit the config</h3>
+     <p><code>~/Library/Application Support/Claude/claude_desktop_config.json</code> on macOS, <code>%APPDATA%\Claude\claude_desktop_config.json</code> on Windows:</p>
+     <pre>{
+  "mcpServers": {
+    "ankusdrive": { "command": "ankusdrive", "args": ["mcp"] }
+  }
+}</pre>
+     <p>If the host can't find <code>ankusdrive</code> on its PATH, use the absolute path, for example <code>~/.local/bin/ankusdrive</code> for pipx.</p>
+    </div>
+    <div class="panel" data-p="code" hidden>
+     <h3>Register once</h3>
+     <pre id="c-cc">claude mcp add ankusdrive -- ankusdrive mcp</pre>
+     <button class="copy" style="justify-self:start;color:var(--ink);border-color:var(--line)" data-copy="c-cc">Copy command</button>
+    </div>
+    <div class="panel" data-p="other" hidden>
+     <h3>Any stdio MCP client</h3>
+     <p>Cursor, Continue and custom clients take the same shape: stdio transport, command <code>ankusdrive</code>, args <code>["mcp"]</code>.</p>
+     <pre>{ "command": "ankusdrive", "args": ["mcp"] }</pre>
+     <p>Prefer uv? The MCP Registry entry runs it straight from PyPI:</p>
+     <pre>{ "command": "uvx", "args": ["ankusdrive", "mcp"] }</pre>
+    </div>
+    <div class="panel" data-p="win" hidden>
+     <h3>One script does it all</h3>
+     <p>Windows PowerShell 5.1 is enough, no admin needed. It creates a venv, installs with the right pins, runs <code>doctor</code> and <code>ping</code>, completes an MCP handshake and prints your registration block with real paths.</p>
+     <pre>git clone https://github.com/gchen19/AnkusDrive.git
+cd AnkusDrive
+powershell -ExecutionPolicy Bypass -File scripts\install-core.ps1</pre>
+     <p>Useful switches: <code>-Extras mbd,fluids</code> for pip-wheel solvers, <code>-Persist</code> to save the FreeCAD path where GUI hosts can see it.</p>
+    </div>
+    <div class="note"><b>Keep context lean.</b> All 283 tool definitions come to roughly 114k tokens. Set <code>ANKUSDRIVE_TOOLSETS=drawings,fem,simulation</code> (core is always on) to load only what you need. The Claude Desktop extension starts with core, drawings and fem, about 31k tokens.</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="solvers" style="padding-top:0">
+ <div class="wrap">
+  <h2>Optional solvers, wherever you work</h2>
+  <p class="lede">Heavy simulation families shell out to external solvers found at runtime. A missing solver returns a clean "not installed" with the install command, never a crash. <code>ankusdrive doctor</code> shows what resolves.</p>
+  <div class="scroll">
+   <table>
+    <thead><tr><th>Families</th><th class="hide-s">Solver</th><th>macOS</th><th>Linux</th><th>Windows</th></tr></thead>
+    <tbody>
+     <tr><td>Structural FEM</td><td class="hide-s">CalculiX, bundled with FreeCAD</td><td class="n"><span class="pill nat">Native</span></td><td class="n"><span class="pill nat">Native</span></td><td class="n"><span class="pill nat">Native</span></td></tr>
+     <tr><td>Multibody, topology, optics, fluids</td><td class="hide-s">pip wheels via extras</td><td class="n"><span class="pill nat">Native</span></td><td class="n"><span class="pill nat">Native</span></td><td class="n"><span class="pill nat">Native</span></td></tr>
+     <tr><td>Internal-flow CFD, 3D-print slicing</td><td class="hide-s">SU2, PrusaSlicer</td><td class="n"><span class="pill nat">Native</span></td><td class="n"><span class="pill nat">Native</span></td><td class="n"><span class="pill nat">Native</span></td></tr>
+     <tr><td>Transient thermal</td><td class="hide-s">Elmer</td><td class="n"><span class="pill ct">Container</span></td><td class="n"><span class="pill nat">Native</span></td><td class="n"><span class="pill nat">Native</span></td></tr>
+     <tr><td>CFD, FSI, injection molding</td><td class="hide-s">OpenFOAM, preCICE, openInjMoldSim</td><td class="n"><span class="pill ct">Container</span></td><td class="n"><span class="pill nat">Native</span></td><td class="n"><span class="pill ct">WSL</span></td></tr>
+     <tr><td>Granular, full-wave EM, acoustics</td><td class="hide-s">YADE, openEMS, Bempp</td><td class="n"><span class="pill ct">Container</span></td><td class="n"><span class="pill nat">Native</span></td><td class="n"><span class="pill ct">WSL</span></td></tr>
+    </tbody>
+   </table>
+  </div>
+  <p class="lede" style="font-size:15px">On a Mac the Linux solvers run in a signed, multi-arch container (native on Apple Silicon): <code>docker pull ghcr.io/gchen19/ankusdrive-solvers</code>, then <code>ankusdrive doctor --verify-image</code>. Full setup is in the <a href="https://github.com/gchen19/AnkusDrive#macos-quickstart--solvers-in-a-container">README</a> and <a href="https://github.com/gchen19/AnkusDrive/blob/main/docs/WINDOWS.md">Windows guide</a>.</p>
+ </div>
+</section>
+
+<section class="band" id="get" style="padding-top:0">
+ <div class="wrap">
+  <h2>Where to get it</h2>
+  <div class="get">
+   <a class="card" href="https://github.com/gchen19/AnkusDrive"><h3>GitHub</h3><p>Source, docs, issues and the changelog.</p><code>gchen19/AnkusDrive</code></a>
+   <a class="card" href="https://pypi.org/project/ankusdrive/"><h3>PyPI</h3><p>The package pip, pipx and uvx install.</p><code>pipx install ankusdrive</code></a>
+   <a class="card" href="https://github.com/gchen19/AnkusDrive/releases/latest"><h3>Claude Desktop extension</h3><p>The one-click .mcpb bundle, attached to each release.</p><code>{{ site.data.release.mcpb }}</code></a>
+   <div class="card"><h3>MCP Registry</h3><p>Listed in the official registry, so registry-aware hosts can find it by name.</p><code>io.github.gchen19/ankusdrive</code></div>
+  </div>
+  <div class="split" style="margin-top:48px">
+   <div><h3>Runs on your machine</h3><p>No telemetry, analytics or accounts, and no network requests from its own code unless you opt in to <code>visual_review</code>. Your MCP host's own policy covers what it sends to its model. <a href="https://github.com/gchen19/AnkusDrive/blob/main/PRIVACY.md">Privacy policy</a></p></div>
+   <div><h3>Open source</h3><p>Apache-2.0, with inbound contributions under the same terms. The name and logo are trademarks; <a href="https://github.com/gchen19/AnkusDrive/blob/main/TRADEMARKS.md">TRADEMARKS.md</a> says what you can do without asking.</p></div>
+   <div><h3>Alpha, moving fast</h3><p>Pre-1.0: a minor release may break compatibility, so read the <a href="https://github.com/gchen19/AnkusDrive/blob/main/CHANGELOG.md">changelog</a> before upgrading and pin an exact version if you need the guarantee.</p></div>
+  </div>
+ </div>
+</section>
+
+
+
+
+
+
+
+
+
+{% include blog.html %}
+{% include community.html %}
+
+
+
+{% include footer.html %}
+<script src="{{ '/assets/site.js' | relative_url }}"></script>

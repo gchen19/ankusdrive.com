@@ -1,0 +1,22 @@
+title: AnkusDrive
+description: "AnkusDrive is an open-source CLI and MCP server that lets AI agents model parts, make drawings and run FEM and multiphysics simulation in FreeCAD."
+url: "https://www.ankusdrive.com"
+baseurl: ""
+permalink: /blog/:year/:month/:day/:title/
+markdown: kramdown
+kramdown:
+  input: GFM
+plugins:
+  - jekyll-feed
+feed:
+  path: feed.xml
+collections:
+  showcase:
+    output: false
+exclude:
+  - README.md
+  - CONTRIBUTING.md
+  - LICENSE
+  - Gemfile
+  - Gemfile.lock
+  - vendor

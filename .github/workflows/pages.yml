@@ -1,0 +1,57 @@
+name: Build and deploy site
+
+# Rebuilds on every push to main, once a day, and on demand.
+# Each build pulls the latest AnkusDrive release (version, date, notes link,
+# .mcpb file name) into _data/release.json, so the site follows the code repo.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pull the latest AnkusDrive release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api repos/gchen19/AnkusDrive/releases/latest > /tmp/rel.json; then
+            jq '{version: (.tag_name | ltrimstr("v")),
+                 url: .html_url,
+                 date: (.published_at // ""),
+                 mcpb: ([.assets[].name | select(endswith(".mcpb"))][0]
+                        // ("ankusdrive-" + (.tag_name | ltrimstr("v")) + ".mcpb"))}' \
+              /tmp/rel.json > _data/release.json
+            cat _data/release.json
+          else
+            echo "::warning::Could not read the latest AnkusDrive release; keeping _data/release.json as committed."
+          fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - uses: actions/upload-pages-artifact@v3
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

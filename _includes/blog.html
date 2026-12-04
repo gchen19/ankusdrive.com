@@ -1,0 +1,19 @@
+<section class="band" id="blog">
+ <div class="wrap">
+  <h2>How AnkusDrive was built and tested</h2>
+  <p class="lede">Notes from the releases, the CI and the evals, and from the Claude Code sessions that did the work.</p>
+  <div class="chips" role="group" aria-label="Filter posts">
+   <button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="release">Releases</button><button aria-pressed="false" data-f="tested">Testing</button><button aria-pressed="false" data-f="session">Build log</button>
+  </div>
+  <div class="posts" id="posts">
+{% assign pinned = site.posts | where: "kind", "pinned" %}{% assign rest = site.posts | where_exp: "p", "p.kind != 'pinned'" %}{% assign ordered = pinned | concat: rest %}
+{% for p in ordered %}{% case p.kind %}{% when "session" %}{% assign grp = "session" %}{% when "pinned", "eval" %}{% assign grp = "tested" %}{% else %}{% assign grp = "release" %}{% endcase %}
+  <details class="post" data-g="{{ grp }}"{% if forloop.first %} open{% endif %}>
+   <summary><span class="meta"><span class="tg t-{{ grp }}">{{ p.tag | escape }}</span><time datetime="{{ p.date | date: '%Y-%m-%d' }}">{% if p.kind == "pinned" %}Updated {% endif %}{{ p.date | date: "%-d %b %Y" }}</time></span>
+    <span class="pt">{{ p.title | escape }}</span><span class="tz">{{ p.teaser | escape }}</span></summary>
+   <div class="pb">{% if p.need %}<p class="need"><b>Why we needed it:</b> {{ p.need }}</p>{% endif %}{{ p.content }}<p class="pl">{% for l in p.links %}<a href="{{ l.url }}">{{ l.text | escape }}</a> · {% endfor %}<a href="{{ p.url | relative_url }}">Link to this post</a></p></div>
+  </details>
+{% endfor %}
+  </div>
+ </div>
+</section>

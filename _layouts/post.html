@@ -1,0 +1,18 @@
+---
+layout: default
+---
+{% case page.kind %}{% when "session" %}{% assign grp = "session" %}{% when "pinned", "eval" %}{% assign grp = "tested" %}{% else %}{% assign grp = "release" %}{% endcase %}
+<main class="band postpage">
+ <div class="wrap">
+  <a class="back" href="{{ '/#blog' | relative_url }}">&larr; All posts</a>
+  <p class="meta"><span class="tg t-{{ grp }}">{{ page.tag | escape }}</span><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{% if page.kind == "pinned" %}Updated {% endif %}{{ page.date | date: "%-d %b %Y" }}</time></p>
+  <h1>{{ page.title | escape }}</h1>
+  <span class="tz">{{ page.teaser | escape }}</span>
+  <div class="pb">
+   {% if page.need %}<p class="need"><b>Why we needed it:</b> {{ page.need }}</p>{% endif %}
+   {{ content }}
+   {% if page.links %}<p class="pl">{% for l in page.links %}<a href="{{ l.url }}">{{ l.text | escape }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>{% endif %}
+  </div>
+ </div>
+</main>
+{% include footer.html %}
