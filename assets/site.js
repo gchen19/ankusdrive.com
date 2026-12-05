@@ -1,6 +1,5 @@
 {
 const G=[
- ["gearbox6.jpg","6-speed gearbox, 20 parts","Assembled from agent-built parts and exported to STEP and STL."],
  ["cfd_cavity_field.gif","CFD with OpenFOAM","Lid-driven cavity centre-line landing on Ghia, Ghia and Shin (1982) at Re = 100."],
  ["modal_mode3.gif","FEM modal shapes with CalculiX","Each mode's frequency on a meshed cantilever against closed-form Euler–Bernoulli."],
  ["dogclutch.jpg","Dog clutch, engaged","Collar dogs interleaving gear dogs; the rigid-body sim runs on the exported STEP."],
