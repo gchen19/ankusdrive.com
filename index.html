@@ -1,6 +1,7 @@
 ---
 layout: default
 ---
+{% comment %}Version-dependent facts come from _data/release.json, which each build fills from the latest AnkusDrive release (scripts/release_facts.py). Don't type them here.{% endcomment %}{% assign rel = site.data.release %}
 <header class="band hero">
  <div class="wrap">
   <nav>
@@ -16,16 +17,16 @@ layout: default
   <div class="top" id="top">
    <div>
     <h1>Drive FreeCAD from an agent</h1>
-    <p class="lede">AnkusDrive is a CLI and MCP server that wraps FreeCAD's Python API in 280+ typed tools, so Claude or any MCP client can model parts, make drawings and run FEM and multiphysics simulation without clicking through the GUI.</p>
+    <p class="lede">AnkusDrive is a CLI and MCP server that wraps FreeCAD's Python API in {% if rel.tools_total %}{{ rel.tools_total | divided_by: 10 | times: 10 }}+{% else %}hundreds of{% endif %} typed tools, so Claude or any MCP client can model parts, make drawings and run FEM and multiphysics simulation without clicking through the GUI.</p>
     <div class="cmd"><code id="c-hero">pipx install ankusdrive</code><button class="copy" data-copy="c-hero">Copy</button></div>
     <div class="ctas">
      <a class="btn p" href="#install">Install guide</a>
      <a class="btn s" href="https://github.com/gchen19/AnkusDrive">View on GitHub</a>
     </div>
     <div class="facts">
-     <div><b><a href="{{ site.data.release.url }}" style="color:inherit;text-decoration:none">v{{ site.data.release.version }}</a></b><span>Latest release{% if site.data.release.date and site.data.release.date != "" %}, {{ site.data.release.date | date: "%-d %b %Y" }}{% endif %}</span></div>
+     <div><b><a href="{{ rel.url }}" style="color:inherit;text-decoration:none">v{{ rel.version }}</a></b><span>Latest release{% if rel.date and rel.date != "" %}, {{ rel.date | date: "%-d %b %Y" }}{% endif %}</span></div>
      <div><b>Apache-2.0</b><span>Open source</span></div>
-     <div><b>Mac, Linux, Windows</b><span>FreeCAD 1.1</span></div>
+     <div><b>Mac, Linux, Windows</b><span>FreeCAD{% if rel.freecad_supported %} {{ rel.freecad_supported | join: ' or ' }}{% endif %}</span></div>
     </div>
    </div>
    <div>
@@ -101,7 +102,7 @@ layout: default
 
 <section class="band" id="tools" style="padding-top:0">
  <div class="wrap">
-  <h2>280+ tools, from a sketch to a release package</h2>
+  <h2>{% if rel.tools_total %}{{ rel.tools_total }}{% else %}Hundreds of{% endif %} tools, from a sketch to a release package</h2>
   <p class="lede">Every tool has validated parameters and returns JSON. Geometry tools hand back stable handles like <code>pad_1</code> that later calls reference.</p>
   <div class="caps">
    <div><h3>Parametric modeling</h3><p>Sketches, constraints and the full PartDesign feature set.</p><code>make_sketch, pad, pocket, revolve, loft, sweep, hole</code></div>
@@ -120,7 +121,7 @@ layout: default
   <div class="layers">
    <div><h3>Typed MCP tools</h3><p>The everyday path. Grouped into toolsets you can switch on and off to save context.</p></div>
    <div><h3>Property reflection</h3><p><code>get_object</code> and <code>set_property</code> reach any property a typed tool doesn't expose.</p></div>
-   <div><h3>run_script</h3><p>The escape hatch to the whole FreeCAD API. Off by default in the Claude Desktop extension.</p></div>
+   <div><h3>run_script</h3><p>The escape hatch to the whole FreeCAD API. Off by default in every install since 0.6.0: set <code>ANKUSDRIVE_ALLOW_RUN_SCRIPT=true</code>, or switch it on in the Claude Desktop extension's settings, to use it.</p></div>
   </div>
  </div>
 </section>
@@ -178,8 +179,8 @@ layout: default
   <p class="lede">FreeCAD is the only thing you install separately. CalculiX and gmsh ship inside every FreeCAD install, so CAD and structural FEM work out of the box.</p>
   <div class="inst">
    <ol class="steps">
-    <li><h3>Install FreeCAD 1.1</h3><p>From <a href="https://www.freecad.org/">freecad.org</a>, into its default location. AnkusDrive finds it on each OS; set <code>ANKUSDRIVE_FREECADCMD</code> if yours lives elsewhere.</p></li>
-    <li><h3>Install AnkusDrive</h3><p>Python 3.10 to 3.14.</p><pre id="c-pip">pipx install ankusdrive      <span class="c"># or: pip install ankusdrive</span></pre></li>
+    <li><h3>Install FreeCAD{% if rel.freecad_supported %} {{ rel.freecad_supported | first }}{% endif %}</h3><p>From <a href="https://www.freecad.org/">freecad.org</a>, into its default location. AnkusDrive finds it on each OS; set <code>ANKUSDRIVE_FREECADCMD</code> if yours lives elsewhere.{% if rel.freecad_supported.size > 1 %} {% assign others = rel.freecad_supported | shift %}{{ others | join: ' and ' }} {% if others.size > 1 %}are{% else %}is{% endif %} supported too; the <a href="https://github.com/gchen19/AnkusDrive/blob/v{{ rel.version }}/README.md#supported-freecad-versions">supported versions table</a> says what is tested on each OS.{% endif %}</p></li>
+    <li><h3>Install AnkusDrive</h3>{% if rel.python_min %}<p>Python {{ rel.python_min }} to {{ rel.python_max }}.</p>{% endif %}<pre id="c-pip">pipx install ankusdrive      <span class="c"># or: pip install ankusdrive</span></pre></li>
     <li><h3>Check it can reach FreeCAD</h3><pre>ankusdrive ping     <span class="c"># → </span><span class="o">ping=pong freecad=1.1.1</span>
 ankusdrive doctor   <span class="c"># per-item checklist with the fix for each</span></pre></li>
     <li><h3>Add it to your MCP host</h3><p>Pick your client. After a restart you'll see the <code>ankusdrive__*</code> tools.</p></li>
@@ -193,7 +194,7 @@ ankusdrive doctor   <span class="c"># per-item checklist with the fix for each</
     </div>
     <div class="panel" data-p="desktop">
      <h3>One click</h3>
-     <p>Download <code>ankusdrive-&lt;version&gt;.mcpb</code> from the <a href="https://github.com/gchen19/AnkusDrive/releases/latest">latest release</a> and open it. Claude Desktop sets up Python with uv, so no pipx step. FreeCAD 1.1 is still needed; leave the FreeCAD path field empty unless auto-discovery misses it.</p>
+     <p>Download <code>ankusdrive-&lt;version&gt;.mcpb</code> from the <a href="{{ rel.url }}">latest release</a> and open it. Claude Desktop sets up Python with uv, so no pipx step. FreeCAD is still needed; leave the FreeCAD path field empty unless auto-discovery misses it.</p>
      <h3>Or edit the config</h3>
      <p><code>~/Library/Application Support/Claude/claude_desktop_config.json</code> on macOS, <code>%APPDATA%\Claude\claude_desktop_config.json</code> on Windows:</p>
      <pre>{
@@ -223,7 +224,7 @@ cd AnkusDrive
 powershell -ExecutionPolicy Bypass -File scripts\install-core.ps1</pre>
      <p>Useful switches: <code>-Extras mbd,fluids</code> for pip-wheel solvers, <code>-Persist</code> to save the FreeCAD path where GUI hosts can see it.</p>
     </div>
-    <div class="note"><b>Keep context lean.</b> All 283 tool definitions come to roughly 114k tokens. Set <code>ANKUSDRIVE_TOOLSETS=drawings,fem,simulation</code> (core is always on) to load only what you need. The Claude Desktop extension starts with core, drawings and fem, about 31k tokens.</div>
+    <div class="note"><b>Keep context lean.</b> All {% if rel.tools_total %}{{ rel.tools_total }} {% endif %}tool definitions together come to well over 100k tokens. Set <code>ANKUSDRIVE_TOOLSETS=drawings,fem,simulation</code> (core is always on) to load only what you need. The Claude Desktop extension starts with core, drawings and fem{% if rel.tools_bundle %}, {{ rel.tools_bundle }} tools{% endif %}.</div>
    </div>
   </div>
  </div>
@@ -253,16 +254,17 @@ powershell -ExecutionPolicy Bypass -File scripts\install-core.ps1</pre>
 <section class="band" id="get" style="padding-top:0">
  <div class="wrap">
   <h2>Where to get it</h2>
+  {% if rel.summary and rel.summary != "" %}<p class="lede"><b>New in v{{ rel.version }}.</b> {{ rel.summary | markdownify | remove: '<p>' | remove: '</p>' | strip }} <a href="{{ rel.url }}">Release notes</a></p>{% endif %}
   <div class="get">
    <a class="card" href="https://github.com/gchen19/AnkusDrive"><h3>GitHub</h3><p>Source, docs, issues and the changelog.</p><code>gchen19/AnkusDrive</code></a>
    <a class="card" href="https://pypi.org/project/ankusdrive/"><h3>PyPI</h3><p>The package pip, pipx and uvx install.</p><code>pipx install ankusdrive</code></a>
-   <a class="card" href="https://github.com/gchen19/AnkusDrive/releases/latest"><h3>Claude Desktop extension</h3><p>The one-click .mcpb bundle, attached to each release.</p><code>{{ site.data.release.mcpb }}</code></a>
+   <a class="card" href="{{ rel.url }}"><h3>Claude Desktop extension</h3><p>The one-click .mcpb bundle, attached to each release.</p><code>{{ rel.mcpb }}</code></a>
    <div class="card"><h3>MCP Registry</h3><p>Listed in the official registry, so registry-aware hosts can find it by name.</p><code>io.github.gchen19/ankusdrive</code></div>
   </div>
   <div class="split" style="margin-top:48px">
    <div><h3>Runs on your machine</h3><p>No telemetry, analytics or accounts, and no network requests from its own code unless you opt in to <code>visual_review</code>. Your MCP host's own policy covers what it sends to its model. <a href="https://github.com/gchen19/AnkusDrive/blob/main/PRIVACY.md">Privacy policy</a></p></div>
    <div><h3>Open source</h3><p>Apache-2.0, with inbound contributions under the same terms. The name and logo are trademarks; <a href="https://github.com/gchen19/AnkusDrive/blob/main/TRADEMARKS.md">TRADEMARKS.md</a> says what you can do without asking.</p></div>
-   <div><h3>Alpha, moving fast</h3><p>Pre-1.0: a minor release may break compatibility, so read the <a href="https://github.com/gchen19/AnkusDrive/blob/main/CHANGELOG.md">changelog</a> before upgrading and pin an exact version if you need the guarantee.</p></div>
+   {% assign major = rel.version | split: '.' | first | plus: 0 %}{% if major < 1 %}<div><h3>Alpha, moving fast</h3><p>Pre-1.0: a minor release may break compatibility, so read the <a href="https://github.com/gchen19/AnkusDrive/blob/main/CHANGELOG.md">changelog</a> before upgrading and pin an exact version if you need the guarantee.</p></div>{% endif %}
   </div>
  </div>
 </section>

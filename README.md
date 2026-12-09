@@ -31,15 +31,40 @@ The body, in Markdown.
 
 ## Staying in sync with the AnkusDrive repo
 
-`.github/workflows/pages.yml` rebuilds the site on every push, once a day, and
-whenever you run it from the Actions tab. Each build reads the latest AnkusDrive
-release and fills in the version, release date, release link and `.mcpb` file
-name. If that read fails the build keeps the values in `_data/release.json`.
-GitHub pauses scheduled workflows after 60 days with no activity in a repo;
-running the workflow by hand turns it back on.
+Every build reads the latest AnkusDrive release, and the AnkusDrive repo at that
+release's tag, into `_data/release.json` (`scripts/release_facts.py`):
 
-Things still edited by hand: the tool count and the text of the page itself
-(`index.html`), and the gallery and results images in `assets/`.
+| On the page | Comes from |
+|---|---|
+| Version, date, release link, `.mcpb` file name | The GitHub release |
+| "New in vX.Y.Z" paragraph | The release notes' first paragraph |
+| Supported FreeCAD versions | The "Supported FreeCAD versions" table in AnkusDrive's README, rows marked Supported |
+| Python range | The `Programming Language :: Python :: 3.x` classifiers in `pyproject.toml` |
+| Tool counts (all, and the Claude Desktop default) | `FAMILIES` and `BUNDLE_DEFAULT` in `ankusdrive/toolsets.py` |
+
+If one of those can't be read, the build warns and the page leaves that fact
+out rather than show one from an older release. `/release.json` on the live
+site shows what the last build used.
+
+`.github/workflows/pages.yml` rebuilds:
+
+- **When a release is published.** AnkusDrive's `publish.yml` sends a
+  `repository_dispatch` (`ankusdrive-release`) once the GitHub release and its
+  `.mcpb` are up. That needs a `SITE_DISPATCH_TOKEN` secret in the AnkusDrive
+  repo: a fine-grained personal access token with access to only
+  `gchen19/ankusdrive.com` and the **Contents: Read and write** permission.
+  Without it the release still publishes and the hourly check below catches up.
+- **Hourly, if needed.** A small check compares the latest release with the
+  live `/release.json` and builds only when they differ.
+- **Daily, on every push to `main`, and from the Actions tab.**
+
+Pull requests build the site without deploying it and attach the result as the
+`site-preview` artifact. GitHub pauses scheduled workflows after 60 days with
+no activity in a repo; running the workflow by hand turns
+them back on. Release dispatches keep working either way.
+
+Still edited by hand: the text of the page (`index.html`), and the gallery and
+results images in `assets/`.
 
 ## Community showcase
 

@@ -15,6 +15,7 @@ collections:
     output: false
 exclude:
   - README.md
+  - scripts
   - CONTRIBUTING.md
   - LICENSE
   - Gemfile

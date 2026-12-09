@@ -1,0 +1,5 @@
+---
+layout: null
+permalink: /release.json
+---
+{{ site.data.release | jsonify }}
