@@ -92,9 +92,21 @@ jobs:
           destination: ./_site
       - name: Check the page shows this release
         run: |
-          version=$(jq -r '.version' _data/release.json)
-          grep -q ">v${version}</a>" _site/index.html || { echo "::error::_site/index.html does not show v${version}"; exit 1; }
-          jq -e --arg v "$version" '.version == $v' _site/release.json > /dev/null || { echo "::error::_site/release.json is not v${version}"; exit 1; }
+          page=_site/index.html
+          fail() { echo "::error::$1"; exit 1; }
+          has() { grep -qF -- "$1" "$page" || fail "$page does not show: $1"; }
+          d=_data/release.json
+          version=$(jq -r '.version' $d)
+          has ">v${version}</a>"
+          has "$(jq -r '.mcpb' $d)"
+          jq -e --arg v "$version" '.version == $v' _site/release.json > /dev/null || fail "_site/release.json is not v${version}"
+          if jq -e '.freecad_supported' $d > /dev/null; then has "FreeCAD $(jq -r '.freecad_supported | join(" or ")' $d)"; fi
+          if jq -e '.python_min' $d > /dev/null; then has "Python $(jq -r '.python_min' $d) to $(jq -r '.python_max' $d)"; fi
+          if jq -e '.tools_total' $d > /dev/null; then has "All $(jq -r '.tools_total' $d) tool definitions"; fi
+          if jq -e '.tools_bundle' $d > /dev/null; then has "$(jq -r '.tools_bundle' $d) tools."; fi
+          if jq -e '.summary' $d > /dev/null; then has "New in v${version}."; fi
+          if grep -nE '\{\{|\{%' "$page"; then fail "unrendered Liquid in $page"; fi
+          echo "Page shows v${version} and every fact in $d."
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
       - uses: actions/upload-artifact@v4
