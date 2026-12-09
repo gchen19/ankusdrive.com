@@ -1,6 +1,15 @@
 {
-  "version": "0.5.7",
-  "url": "https://github.com/gchen19/AnkusDrive/releases/latest",
-  "date": "2026-10-29T00:00:00Z",
-  "mcpb": "ankusdrive-0.5.7.mcpb"
+  "version": "0.6.0",
+  "url": "https://github.com/gchen19/AnkusDrive/releases/tag/v0.6.0",
+  "date": "2026-12-09T04:03:39Z",
+  "mcpb": "ankusdrive-0.6.0.mcpb",
+  "summary": "0.6.0 is the release where AnkusDrive stops being lenient. It finishes the rename by deleting the DriftPin shims, turns arbitrary code execution off unless you ask for it, and makes a failed call leave nothing behind: the worker rolls it back, says what kind of failure it was, and a replay now checks the shapes each step built, not just the numbers it returned. It also runs on mcp 2.x and supports FreeCAD 26.3 alongside 1.1.x.",
+  "python_min": "3.10",
+  "python_max": "3.14",
+  "tools_total": 288,
+  "tools_bundle": 115,
+  "freecad_supported": [
+    "1.1.x",
+    "26.3"
+  ]
 }

@@ -1,14 +1,31 @@
 name: Build and deploy site
 
-# Rebuilds on every push to main, once a day, and on demand.
-# Each build pulls the latest AnkusDrive release (version, date, notes link,
-# .mcpb file name) into _data/release.json, so the site follows the code repo.
+# The site follows AnkusDrive's releases. Each build reads the latest release
+# and the AnkusDrive repo at its tag (scripts/release_facts.py) into
+# _data/release.json: version, date, notes link and summary, .mcpb file name,
+# supported Python and FreeCAD versions, and tool counts.
+#
+# When it rebuilds:
+#   - repository_dispatch "ankusdrive-release": sent by AnkusDrive's publish.yml
+#     once a release is up, so the site follows within a couple of minutes.
+#     Needs the SITE_DISPATCH_TOKEN secret in the AnkusDrive repo; see README.
+#   - hourly: a cheap check that compares the latest release with the version
+#     the live site serves at /release.json, and builds only when they differ.
+#     The fallback if the dispatch is missing or fails.
+#   - daily, on every push to main, and on demand: always.
+#   - on a pull request: build only, never deploy. The built site is attached
+#     to the run as the "site-preview" artifact.
 on:
   push:
     branches: [main]
+  pull_request:          # build only, to catch template errors before merge
+    branches: [main]
   schedule:
-    - cron: "17 1 * * *"
+    - cron: "41 * * * *"   # hourly release check
+    - cron: "17 1 * * *"   # daily rebuild
   workflow_dispatch:
+  repository_dispatch:
+    types: [ankusdrive-release]
 
 permissions:
   contents: read
@@ -16,11 +33,37 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.ref) || 'pages' }}
   cancel-in-progress: false
 
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      build: ${{ steps.decide.outputs.build }}
+    steps:
+      - id: decide
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HOURLY: ${{ github.event_name == 'schedule' && github.event.schedule == '41 * * * *' }}
+        run: |
+          if [ "$HOURLY" != "true" ]; then
+            echo "build=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          latest=$(gh api repos/gchen19/AnkusDrive/releases/latest --jq '.tag_name') || latest=""
+          latest="${latest#v}"
+          live=$(curl -fsSL --retry 2 "https://www.ankusdrive.com/release.json" | jq -r '.version // empty') || live=""
+          echo "Latest release: ${latest:-unknown}. Live site: ${live:-unknown}."
+          if [ -n "$latest" ] && [ "$latest" = "$live" ]; then
+            echo "build=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "build=true" >> "$GITHUB_OUTPUT"
+          fi
+
   build:
+    needs: check
+    if: needs.check.outputs.build == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -29,25 +72,40 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if gh api repos/gchen19/AnkusDrive/releases/latest > /tmp/rel.json; then
-            jq '{version: (.tag_name | ltrimstr("v")),
-                 url: .html_url,
-                 date: (.published_at // ""),
-                 mcpb: ([.assets[].name | select(endswith(".mcpb"))][0]
-                        // ("ankusdrive-" + (.tag_name | ltrimstr("v")) + ".mcpb"))}' \
-              /tmp/rel.json > _data/release.json
+            tag=$(jq -r '.tag_name' /tmp/rel.json)
+            mkdir -p /tmp/tag
+            for f in pyproject.toml ankusdrive/toolsets.py README.md; do
+              gh api "repos/gchen19/AnkusDrive/contents/${f}?ref=${tag}" \
+                -H "Accept: application/vnd.github.raw" > "/tmp/tag/$(basename "$f")" \
+                || echo "::warning::Could not fetch ${f} at ${tag}"
+            done
+            python3 -I scripts/release_facts.py /tmp/rel.json /tmp/tag _data/release.json
             cat _data/release.json
           else
             echo "::warning::Could not read the latest AnkusDrive release; keeping _data/release.json as committed."
           fi
       - uses: actions/configure-pages@v5
+        if: github.event_name != 'pull_request'
       - uses: actions/jekyll-build-pages@v1
         with:
           source: ./
           destination: ./_site
+      - name: Check the page shows this release
+        run: |
+          version=$(jq -r '.version' _data/release.json)
+          grep -q ">v${version}</a>" _site/index.html || { echo "::error::_site/index.html does not show v${version}"; exit 1; }
+          jq -e --arg v "$version" '.version == $v' _site/release.json > /dev/null || { echo "::error::_site/release.json is not v${version}"; exit 1; }
       - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'pull_request'
+        with:
+          name: site-preview
+          path: _site/
 
   deploy:
     needs: build
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
