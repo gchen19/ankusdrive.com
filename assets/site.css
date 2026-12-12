@@ -70,6 +70,8 @@ nav a.l:hover{color:#fff}
 .res div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:8px;font-size:15px}
 .res b{font:600 16px "Inter Tight",sans-serif;white-space:nowrap}
 .res em{font-style:normal;color:var(--soft);font-size:13px;white-space:nowrap}
+.mae{display:grid;gap:22px;margin-top:20px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:22px}.mae img{width:100%;height:auto;border-radius:8px;background:#fff}.mae>div{display:flex;flex-direction:column;gap:14px}.mae blockquote{margin:0;font-size:15px;color:var(--soft);border-left:2px solid var(--teal);padding-left:12px}.mae .more{font-size:14.5px}
+@media(min-width:900px){.mae{grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:center}}
 .tools{font-size:12.5px;color:var(--soft)}
 .flag{color:var(--flag)}
 /* capabilities */

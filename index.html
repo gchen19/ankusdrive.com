@@ -114,6 +114,20 @@ layout: default
     <p class="tools mono">make_drawing_page, add_projection_group, set_title_block, export_drawing, drawing_gate</p>
    </article>
   </div>
+  <div class="mae">
+   <img src="assets/multi-agent-build.gif" alt="A lead agent plans, six builder agents build their parts side by side, then the lead merges and checks the assembly" width="1280" height="720" loading="lazy">
+   <div>
+    <h3>Split a bigger design across agents</h3>
+    <blockquote>A lead agent writes the contract for a six-part NEMA 17 drive end. Six builder agents build one part each, in parallel, in their own context. The lead merges and gates them.</blockquote>
+    <div class="res">
+     <div><span>Gates on first merge</span><b>All pass</b></div>
+     <div><span>Context per builder</span><b>16k to 32k tokens</b></div>
+     <div><span>One agent doing it all</span><b>86k tokens</b></div>
+    </div>
+    <p class="tools mono">publish_interface, component_contract_check, merge_assembly, bom_extract</p>
+    <p class="more"><a href="{{ '/blog/2026/12/12/splitting-a-design-across-agents/' | relative_url }}">How it works and what it costs</a> · <a href="https://github.com/gchen19/AnkusDrive/tree/main/examples/multi_agent_assembly">The example, with every call logged</a></p>
+   </div>
+  </div>
  </div>
 </section>
 
