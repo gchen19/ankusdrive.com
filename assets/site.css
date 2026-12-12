@@ -14,6 +14,7 @@ code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13.
 .band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
 .lede{color:var(--soft);max-width:62ch;margin-top:12px;font-size:17px}
+.demo{margin:24px 0 0}.demo video{display:block;width:100%;max-width:960px;height:auto;border-radius:12px;border:1px solid var(--line);background:#000}.demo figcaption{color:var(--soft);font-size:14px;margin-top:10px;max-width:960px}
 /* hero */
 .hero{background:var(--night);color:#E6EFEC;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
 .hero a{color:#7FD1C8}
