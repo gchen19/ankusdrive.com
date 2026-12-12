@@ -1,0 +1,49 @@
+{% comment %}schema.org data for search engines. The home page describes the software; each blog post describes itself. Version facts come from _data/release.json like the rest of the page.{% endcomment %}{% assign rel = site.data.release %}{% if page.url == "/" %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "{{ '/#website' | absolute_url }}",
+      "name": "AnkusDrive",
+      "url": "{{ '/' | absolute_url }}"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "{{ '/#software' | absolute_url }}",
+      "name": "AnkusDrive",
+      "description": {{ site.description | jsonify }},
+      "url": "{{ '/' | absolute_url }}",
+      "applicationCategory": "DeveloperApplication",
+      "applicationSubCategory": "MCP server for mechanical engineering CAD and FEM",
+      "operatingSystem": "macOS, Linux, Windows",
+      "keywords": "MCP server, Model Context Protocol, mechanical engineering, CAD, FEM, FreeCAD, simulation, AI agents",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },{% if rel.version %}
+      "softwareVersion": {{ rel.version | jsonify }},{% endif %}{% if rel.url %}
+      "releaseNotes": {{ rel.url | jsonify }},{% endif %}
+      "downloadUrl": "https://pypi.org/project/ankusdrive/",
+      "codeRepository": "https://github.com/gchen19/AnkusDrive",
+      "image": "{{ '/assets/ankusdrive-social-1280x640.png' | absolute_url }}",
+      "author": { "@type": "Organization", "name": "GC Technology Consulting LLC" }
+    }
+  ]
+}
+</script>{% elsif page.layout == "post" %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": {{ page.title | jsonify }},
+  "description": {{ page.teaser | default: site.description | jsonify }},
+  "datePublished": "{{ page.date | date_to_xmlschema }}",
+  "url": "{{ page.url | absolute_url }}",
+  "mainEntityOfPage": "{{ page.url | absolute_url }}",
+  "image": "{{ '/assets/ankusdrive-social-1280x640.png' | absolute_url }}",
+  "author": { "@type": "Organization", "name": "GC Technology Consulting LLC" },
+  "publisher": { "@type": "Organization", "name": "GC Technology Consulting LLC" },
+  "about": { "@id": "{{ '/#software' | absolute_url }}" }
+}
+</script>{% endif %}

@@ -16,8 +16,9 @@ layout: default
   </nav>
   <div class="top" id="top">
    <div>
+    <p class="kicker">Open-source MCP server for mechanical engineering</p>
     <h1>Drive FreeCAD from an agent</h1>
-    <p class="lede">AnkusDrive is a CLI and MCP server that wraps FreeCAD's Python API in {% if rel.tools_total %}{{ rel.tools_total | divided_by: 10 | times: 10 }}+{% else %}hundreds of{% endif %} typed tools, so Claude or any MCP client can model parts, make drawings and run FEM and multiphysics simulation without clicking through the GUI.</p>
+    <p class="lede">AnkusDrive is an MCP server and CLI for mechanical engineering in FreeCAD. It wraps FreeCAD's Python API in {% if rel.tools_total %}{{ rel.tools_total | divided_by: 10 | times: 10 }}+{% else %}hundreds of{% endif %} typed tools, so Claude or any MCP client can model parts, make drawings and run FEM and multiphysics simulation without clicking through the GUI.</p>
     <div class="cmd"><code id="c-hero">pipx install ankusdrive</code><button class="copy" data-copy="c-hero">Copy</button></div>
     <div class="ctas">
      <a class="btn p" href="#install">Install guide</a>
