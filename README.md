@@ -87,3 +87,19 @@ jekyll serve
   records to 185.199.108.153, 185.199.109.153, 185.199.110.153 and
   185.199.111.153. GitHub Pages then redirects `ankusdrive.com` to
   `www.ankusdrive.com`.
+
+## Search engines
+
+- `jekyll-sitemap` writes `/sitemap.xml` on every build, listing the home page
+  and every post. `robots.txt` points crawlers to it. Set `sitemap: false` in a
+  page's front matter to leave it out.
+- The home page title and description lead with "MCP server for mechanical
+  engineering CAD and FEM in FreeCAD". Each post uses its own title and its
+  `teaser` as its description.
+- `_includes/structured-data.html` adds schema.org data: `SoftwareApplication`
+  on the home page (version from `_data/release.json`) and `BlogPosting` on posts.
+- One-time setup, done by the site owner: verify the domain in
+  [Google Search Console](https://search.google.com/search-console) and
+  [Bing Webmaster Tools](https://www.bing.com/webmasters) with a DNS TXT
+  record, submit `https://www.ankusdrive.com/sitemap.xml` in both, and request
+  indexing of the home page.

@@ -3,13 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% if page.title %}{{ page.title | escape }} · {% endif %}AnkusDrive</title>
-<meta name="description" content="{{ page.teaser | default: site.description | escape }}">
-<meta property="og:title" content="{{ page.title | default: 'AnkusDrive: drive FreeCAD from an agent' | escape }}">
-<meta property="og:description" content="{{ page.teaser | default: '280+ MCP tools for CAD modeling, drawings, FEM and simulation in FreeCAD. Open source, Apache-2.0.' | escape }}">
+{% assign home_title = "AnkusDrive: MCP server for mechanical engineering CAD and FEM in FreeCAD" %}{% if page.url == "/" %}{% assign full_title = home_title %}{% elsif page.layout == "post" %}{% assign full_title = page.title | append: " · AnkusDrive blog" %}{% else %}{% assign full_title = page.title | default: "AnkusDrive" | append: " · AnkusDrive" %}{% endif %}{% assign desc = page.teaser | default: page.description | default: site.description %}
+<title>{{ full_title | escape }}</title>
+<meta name="description" content="{{ desc | escape }}">
+{% if page.noindex %}<meta name="robots" content="noindex">
+{% endif %}<meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
+<meta property="og:site_name" content="AnkusDrive">
+<meta property="og:title" content="{{ full_title | escape }}">
+<meta property="og:description" content="{{ desc | escape }}">
 <meta property="og:image" content="{{ '/assets/ankusdrive-social-1280x640.png' | absolute_url }}">
+<meta property="og:image:alt" content="AnkusDrive: drive FreeCAD from an agent">
 <meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ full_title | escape }}">
+<meta name="twitter:description" content="{{ desc | escape }}">
+<meta name="twitter:image" content="{{ '/assets/ankusdrive-social-1280x640.png' | absolute_url }}">
 <link rel="canonical" href="{{ page.url | absolute_url }}">
+{% include structured-data.html %}
 <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
 <link rel="alternate" type="application/atom+xml" title="AnkusDrive blog" href="{{ '/feed.xml' | relative_url }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
