@@ -14,7 +14,9 @@ links:
 
 The product was the drive end of a small linear axis: a base plate, a NEMA 17 motor bracket, a motor stand-in, a Ø5 to Ø8 coupler, a drive shaft and a pillow block. Claude Code ran it as eight separate agents, each with its own context and its own AnkusDrive server.
 
-<p><img src="/assets/multi-agent-drive-end.gif" alt="The six parts arriving one at a time as the lead agent merges them, one colour per builder agent" width="990" height="682" loading="lazy" style="max-width:100%;height:auto"></p>
+<p><img src="/assets/multi-agent-build.gif" alt="The lead agent plans, six builder agents build their parts side by side, then the lead merges and checks the assembly" width="1280" height="720" loading="lazy" style="max-width:100%;height:auto"></p>
+
+In the animation, each builder panel shows the real geometry that agent had built at that moment, replayed from its logged calls, with the call it was on and the context it had used. The orange mark is what one agent needed for all six parts.
 
 <p><b>The lead agent wrote the contract.</b> From a one-page brief it wrote a manifest and one builder brief per part, with every mating frame pinned and the three H7/g6 fits written as checks.</p>
 
@@ -28,4 +30,4 @@ The point of splitting is the size of the biggest context. Every builder needed 
 
 The split isn't free. The eight contexts add up to 242k, because each agent reads its own instructions and the lead plans before anyone builds. It wasn't faster at six parts either, since planning took most of the time. At six parts one agent copes fine; the split is for products where it wouldn't.
 
-The run also turned up three AnkusDrive bugs, written up in the example. Every call is logged, and a replay script rebuilds all six parts and the passing merge from the logs in under 20 seconds, with no AI involved.
+The run also turned up three AnkusDrive bugs, each now with its own fix. Every call is logged, and a replay script rebuilds all six parts and the passing merge from the logs in under 20 seconds, with no AI involved.
