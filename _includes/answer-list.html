@@ -1,0 +1,4 @@
+<ul class="qs">
+{% assign items = site.answers | sort: "order" %}{% for a in items %}
+ <li><a href="{{ a.url | relative_url }}"><span class="pt">{{ a.title | escape }}</span><span class="tz">{{ a.description | escape }}</span></a></li>{% endfor %}
+</ul>

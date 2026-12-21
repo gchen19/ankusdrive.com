@@ -1,0 +1,9 @@
+{% if site.answers.size > 0 %}
+<section class="band" id="questions" style="padding-bottom:0">
+ <div class="wrap">
+  <h2>Questions people ask</h2>
+  <p class="lede">Straight answers about doing CAD and simulation with an AI agent, each checked against the release it names.</p>
+  {% include answer-list.html %}
+ </div>
+</section>
+{% endif %}

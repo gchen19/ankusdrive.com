@@ -29,6 +29,28 @@ The body, in Markdown.
 `kind: pinned` keeps a post at the top of the list. Leave a file out of
 `_posts/` (or delete it) to take a post down.
 
+## Write a question page
+
+Each file in `_answers/` is one page at `/answers/<file-name>/` that answers one
+question people put to a search engine or an AI assistant. The home page and
+`/answers/` list them in `order`.
+
+```markdown
+---
+title: "The question, as people ask it"
+description: "One sentence for search results and the lists."
+answer: "The direct answer, shown first on the page."
+order: 7
+version: "0.6.0"       # the AnkusDrive release the page was checked against
+checked: 2026-12-21    # when
+---
+
+Working steps, in Markdown.
+```
+
+Run every command against that release before you set `version` and `checked`.
+When a newer release is out, the page says so until someone checks it again.
+
 ## Staying in sync with the AnkusDrive repo
 
 Every build reads the latest AnkusDrive release, and the AnkusDrive repo at that
