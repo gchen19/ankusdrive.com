@@ -10,6 +10,8 @@ layout: default
    <p class="need"><b>Short answer:</b> {{ page.answer }}</p>
    {% if rel.version and rel.version != page.version %}<p class="pl">AnkusDrive {{ rel.version }} has come out since this page was checked. The <a href="{{ rel.url }}">release notes</a> say what changed.</p>{% endif %}
    {{ content }}
+   {% if page.credits %}<h2 id="credits">Credits and sources</h2>
+   <ul>{% for c in page.credits %}<li>{{ c | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>{% endfor %}</ul>{% endif %}
    <div class="more">
     <p class="pl">Other questions: {% assign others = site.answers | sort: "order" %}{% assign first = true %}{% for a in others %}{% unless a.url == page.url %}{% unless first %} · {% endunless %}<a href="{{ a.url | relative_url }}">{{ a.title | escape }}</a>{% assign first = false %}{% endunless %}{% endfor %}</p>
     <p class="pl">Something wrong or out of date here? <a href="https://github.com/gchen19/ankusdrive.com/blob/main/_answers/{{ page.path | split: '/' | last }}">Edit this page</a> or <a href="https://github.com/gchen19/AnkusDrive/issues">open an issue</a>.</p>

@@ -1,19 +1,27 @@
 ---
 title: "Which FreeCAD MCP server should I use?"
-description: "A dated comparison of three FreeCAD MCP servers, checked in each project's own repo: neka-nat's freecad-mcp, the Robust MCP Server and AnkusDrive."
-answer: "Use neka-nat's freecad-mcp if you want to watch Claude work inside the FreeCAD window. Use the Robust MCP Server if you want that plus CNC toolpaths and approval prompts. Use AnkusDrive if you want FEM, drawings and checks, or no FreeCAD window at all. We make AnkusDrive, so check our reading against the linked repos."
+description: "A dated comparison of three FreeCAD MCP servers, checked in each project's own repo, with when to pick each one."
+answer: "Use neka-nat's <a href='https://github.com/neka-nat/freecad-mcp'>freecad-mcp</a> if you want to watch Claude work inside the FreeCAD window. Use Sean P. Kane's <a href='https://github.com/spkane/freecad-addon-robust-mcp-server'>Robust MCP Server</a> if you want that plus CNC toolpaths and approval prompts. Use AnkusDrive if you want FEM, drawings and checks, or no FreeCAD window at all. We make AnkusDrive, so check our reading against the other two projects' own pages."
 order: 2
 version: "0.6.0"
 checked: 2026-12-21
+credits:
+  - "[freecad-mcp](https://github.com/neka-nat/freecad-mcp) is by [neka-nat](https://github.com/neka-nat) and its contributors, under the MIT license."
+  - "The [Robust MCP Server](https://github.com/spkane/freecad-addon-robust-mcp-server) is by [Sean P. Kane](https://github.com/spkane) and its contributors, under the Apache-2.0 and MIT licenses."
+  - "[FreeCAD](https://www.freecad.org/) is written by the FreeCAD community and is under the LGPL."
+  - "[CalculiX](https://www.calculix.de/) is by Guido Dhondt, who wrote the solver used here, and Klaus Wittig."
 ---
 
-There are dozens of FreeCAD MCP servers. These three are the ones we'd compare first. Every entry comes from the project's own repo on 21 December 2026.
+[Glama's directory](https://glama.ai/mcp/servers/integrations/freecad) lists dozens of FreeCAD MCP servers. These three are the ones we'd compare first. Every entry comes from the project's own repo on 21 December 2026. We read the other two projects' docs and code but didn't run them.
+
+neka-nat's [freecad-mcp](https://github.com/neka-nat/freecad-mcp) is the oldest of the three, from March 2025, and Sean P. Kane's project [credits it](https://github.com/spkane/freecad-addon-robust-mcp-server#acknowledgements) for the design of its connection to FreeCAD.
 
 <div class="scroll wide" markdown="1">
 
-| | [freecad-mcp](https://github.com/neka-nat/freecad-mcp) (neka-nat) | [Robust MCP Server](https://github.com/spkane/freecad-addon-robust-mcp-server) (spkane) | [AnkusDrive](https://github.com/gchen19/AnkusDrive) (ours) |
+| | [freecad-mcp](https://github.com/neka-nat/freecad-mcp) by [neka-nat](https://github.com/neka-nat) | [Robust MCP Server](https://github.com/spkane/freecad-addon-robust-mcp-server) by [Sean P. Kane](https://github.com/spkane) | [AnkusDrive](https://github.com/gchen19/AnkusDrive) (ours) |
 |---|---|---|---|
 | **Version** | 0.1.34 | 0.8.1 | 0.6.0 |
+| **GitHub stars** | About 3,800 | About 300 | 20 |
 | **How it reaches FreeCAD** | Addon inside the open FreeCAD window | Workbench inside FreeCAD, paired with the server | Starts FreeCAD's command-line program itself |
 | **Needs the FreeCAD window** | Yes, except for headless scripts | No, but screenshots do | No, and it can't show its work in an open window |
 | **Tools** | 22, including ones that run Python | 150+, Python off by default | 287, Python off by default |
@@ -25,15 +33,15 @@ There are dozens of FreeCAD MCP servers. These three are the ones we'd compare f
 
 </div>
 
-## Pick freecad-mcp if
+## Pick neka-nat's [freecad-mcp](https://github.com/neka-nat/freecad-mcp) if
 
 - you want to see the model change on screen and work on it by hand between prompts
 - you're happy for Claude to write FreeCAD Python for anything the tools don't cover
-- you want the one with the most users: it has over 3,000 GitHub stars, far more than the other two
+- you want the one that far more people use, going by its GitHub stars
 
 It has a restricted mode that turns Python off. Every tool that changes the model can return a screenshot, and `--only-text-feedback` stops that if it uses too many tokens.
 
-## Pick the Robust MCP Server if
+## Pick Sean P. Kane's [Robust MCP Server](https://github.com/spkane/freecad-addon-robust-mcp-server) if
 
 - you want to work in the FreeCAD window but approve Python and file access in a FreeCAD dialog first
 - you need toolpaths and G-code

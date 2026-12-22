@@ -43,12 +43,15 @@ answer: "The direct answer, shown first on the page."
 order: 7
 version: "0.6.0"       # the AnkusDrive release the page was checked against
 checked: 2026-12-21    # when
+credits:               # who made what the page uses or quotes, with links
+  - "[FreeCAD](https://www.freecad.org/) is written by the FreeCAD community."
 ---
 
 Working steps, in Markdown.
 ```
 
-Run every command against that release before you set `version` and `checked`.
+Link someone else's project or test every time the page names it, and list its
+authors under `credits`. Run every command against that release before you set `version` and `checked`.
 When a newer release is out, the page says so until someone checks it again.
 
 ## Staying in sync with the AnkusDrive repo

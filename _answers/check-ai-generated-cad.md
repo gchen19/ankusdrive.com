@@ -5,6 +5,9 @@ answer: "Don't judge it by the picture. Ask for numbers that only come out right
 order: 5
 version: "0.6.0"
 checked: 2026-12-21
+credits:
+  - "[FreeCAD](https://www.freecad.org/) is written by the FreeCAD community and is under the LGPL. It does the measuring behind these checks."
+  - "[CalculiX](https://www.calculix.de/) is by Guido Dhondt, who wrote the solver used here, and Klaus Wittig."
 ---
 
 A wrong part often looks fine in a render: a hole that stops short, a cut that missed, a wall 1 mm too thin. These checks work with any CAD program. The tool names are AnkusDrive's, and you can simply ask Claude for the check in plain words.

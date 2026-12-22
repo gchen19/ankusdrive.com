@@ -1,10 +1,15 @@
 ---
 title: "How do I run FEM in FreeCAD from Claude?"
 description: "Connect Claude to FreeCAD through an MCP server, describe the part, the load and what's held, and read back stress and displacement from CalculiX."
-answer: "Give Claude an MCP server that can drive FreeCAD's FEM tools, then describe the part, the material, what is held and what is loaded. With AnkusDrive, Claude builds the model, meshes it with Gmsh, solves it in CalculiX and reads back the stress and displacement. You don't need to open FreeCAD's window, and both solvers already ship inside FreeCAD."
+answer: "Give Claude an MCP server that can drive FreeCAD's FEM tools, then describe the part, the material, what is held and what is loaded. With AnkusDrive, Claude builds the model, meshes it with <a href='https://gmsh.info/'>Gmsh</a>, solves it in <a href='https://www.calculix.de/'>CalculiX</a> and reads back the stress and displacement. You don't need to open FreeCAD's window, and both solvers already ship inside FreeCAD."
 order: 1
 version: "0.6.0"
 checked: 2026-12-21
+credits:
+  - "[FreeCAD](https://www.freecad.org/) is written by the FreeCAD community and is under the LGPL."
+  - "[CalculiX](https://www.calculix.de/) is by Guido Dhondt, who wrote the solver used here, and Klaus Wittig."
+  - "[Gmsh](https://gmsh.info/) is by Christophe Geuzaine and Jean-François Remacle."
+  - "[freecad-mcp](https://github.com/neka-nat/freecad-mcp) is by [neka-nat](https://github.com/neka-nat) and its contributors, under the MIT license."
 ---
 
 ## Set it up
@@ -67,5 +72,7 @@ In our [recorded demo](/#demo), one prompt asked for an aluminum shelf bracket t
 ## What it covers, and what it doesn't
 
 The FEM tools cover linear static stress, contact, nonlinear material, natural frequencies, buckling and thermal loads. CFD, transient thermal and electromagnetics are separate tools that need extra solvers.
+
+AnkusDrive isn't the only way to do this. neka-nat's [freecad-mcp](https://github.com/neka-nat/freecad-mcp) also has a CalculiX tool, and it works inside the open FreeCAD window. [Which FreeCAD MCP server should I use?](/answers/which-freecad-mcp-server/) compares them.
 
 The solver only answers the question it was given. Someone who knows the part still has to decide whether the supports, loads and material are right, and a result from an agent isn't a sign-off.

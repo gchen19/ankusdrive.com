@@ -1,10 +1,14 @@
 ---
 title: "Can an AI agent use FreeCAD without opening the window?"
 description: "Yes. FreeCAD ships a command-line program, and an MCP server can drive it on a laptop, a Linux server, a container or CI with no display."
-answer: "Yes. FreeCAD comes with a command-line program, <code>freecadcmd</code>, that runs the same modeling, drawing and FEM code with no window. AnkusDrive starts it in the background and gives an agent typed tools on top, so it works on a laptop, a Linux server, in a container or in CI."
+answer: "Yes. <a href='https://www.freecad.org/'>FreeCAD</a> comes with a command-line program, <code>freecadcmd</code>, that runs the same modeling, drawing and FEM code with no window. AnkusDrive starts it in the background and gives an agent typed tools on top, so it works on a laptop, a Linux server, in a container or in CI."
 order: 4
 version: "0.6.0"
 checked: 2026-12-21
+credits:
+  - "[FreeCAD](https://www.freecad.org/) is written by the FreeCAD community and is under the LGPL. <code>freecadcmd</code> is part of it."
+  - "[freecad-mcp](https://github.com/neka-nat/freecad-mcp) is by [neka-nat](https://github.com/neka-nat) and its contributors, under the MIT license."
+  - "The [Robust MCP Server](https://github.com/spkane/freecad-addon-robust-mcp-server) is by [Sean P. Kane](https://github.com/spkane) and its contributors, under the Apache-2.0 and MIT licenses."
 ---
 
 ## On your own computer
@@ -51,4 +55,4 @@ ankusdrive run my_script.py      # your own FreeCAD Python
 
 You can't watch the model change in an open FreeCAD window, or click a face to point at it. If you want that, use a server that runs inside the window: [Which FreeCAD MCP server should I use?](/answers/which-freecad-mcp-server/) compares three.
 
-AnkusDrive isn't the only way to do this. The Robust MCP Server has a headless mode without screenshots, and neka-nat's freecad-mcp can run a Python script in a separate `freecadcmd` process.
+AnkusDrive isn't the only way to do this. Sean P. Kane's [Robust MCP Server](https://github.com/spkane/freecad-addon-robust-mcp-server) has a headless mode without screenshots, and neka-nat's [freecad-mcp](https://github.com/neka-nat/freecad-mcp) can run a Python script in a separate `freecadcmd` process.
