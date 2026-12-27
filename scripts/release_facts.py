@@ -40,6 +40,16 @@ def summary_from_notes(body: str) -> str:
     return ""
 
 
+def absolute_links(text: str, tag: str) -> str:
+    """Point relative Markdown links at the AnkusDrive repo at this tag.
+
+    The notes are copied from CHANGELOG.md, where docs/X.md works. On the site
+    it would be a dead link.
+    """
+    return re.sub(r"\]\((?!https?://|mailto:|#)(?:\./)?([^)\s]+)\)",
+                  rf"](https://github.com/gchen19/AnkusDrive/blob/{tag}/\1)", text)
+
+
 def python_range(pyproject: str) -> tuple[str, str]:
     found = re.findall(r'"Programming Language :: Python :: (3\.\d+)"', pyproject)
     if not found:
@@ -119,7 +129,7 @@ def main(rel_path: str, tag_dir: str, out_path: str) -> None:
     )
 
     steps = [
-        ("summary", lambda: summary_from_notes(rel.get("body") or "")),
+        ("summary", lambda: absolute_links(summary_from_notes(rel.get("body") or ""), rel["tag_name"])),
         ("python", lambda: python_range((tag / "pyproject.toml").read_text())),
         ("tools", lambda: tool_counts((tag / "toolsets.py").read_text())),
         ("freecad_supported", lambda: freecad_supported((tag / "README.md").read_text())),
