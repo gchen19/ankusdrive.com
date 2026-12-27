@@ -98,10 +98,10 @@ layout: default
     <h3>Structural FEM, against theory</h3>
     <blockquote>Steel cantilever, 100 mm long, 10 × 10 mm section, 100 N at the tip, second-order elements. Compare with Euler–Bernoulli.</blockquote>
     <div class="res">
-     <div><span>Tip displacement</span><span><b>0.1907 mm</b> <em>theory 0.1905</em></span></div>
-     <div><span>Max von Mises</span><span><b>59.7 MPa</b> <em>theory 60</em></span></div>
+     <div><span>Tip displacement</span><span><b>0.1911 mm</b> <em>theory 0.1905</em></span></div>
+     <div><span>Max von Mises</span><span><b>59.4 MPa</b> <em>theory 60</em></span></div>
     </div>
-    <p class="tools mono">fem_new_analysis, fem_set_material, fem_add_constraint, fem_mesh, fem_run, fem_results</p>
+    <p class="tools mono">fem_solve in one call, or fem_new_analysis, fem_add_constraint, fem_mesh, fem_run, fem_results</p>
    </article>
    <article class="card">
     <svg class="d" viewBox="0 0 300 120" aria-hidden="true"><rect x="8" y="6" width="284" height="108" fill="none" stroke="var(--ink)" stroke-width="1.4"/><g fill="none" stroke="var(--ink)" stroke-width="1.4"><rect x="34" y="62" width="96" height="16"/><rect x="34" y="20" width="96" height="34"/><rect x="140" y="20" width="26" height="34"/></g><g fill="none" stroke="var(--flag)" stroke-width="1.6"><circle cx="44" cy="29" r="4"/><circle cx="120" cy="29" r="4"/><circle cx="44" cy="45" r="4"/><circle cx="120" cy="45" r="4"/></g><path d="M34 92h96M34 88v8M130 88v8" stroke="var(--teal)" stroke-width="1.4"/><text x="72" y="108" font-size="12" fill="var(--teal)" font-family="Inter">60</text><rect x="196" y="78" width="90" height="30" fill="none" stroke="var(--ink)" stroke-width="1"/><text x="204" y="97" font-size="11" fill="var(--ink)" font-family="Inter">Rev A</text></svg>
@@ -139,13 +139,13 @@ layout: default
   <div class="caps">
    <div><h3>Parametric modeling</h3><p>Sketches, constraints and the full PartDesign feature set.</p><code>make_sketch, pad, pocket, revolve, loft, sweep, hole</code></div>
    <div><h3>Standard components</h3><p>Gears, racks, springs, fasteners, bearings and threads, plus catalog sizes you can actually buy.</p><code>add_gear, add_fastener, catalog_nearest</code></div>
-   <div><h3>Measure and inspect</h3><p>Distances, clearances, interference and shape validity, on stable face and edge tags.</p><code>measure_distance, min_clearance, check_shape</code></div>
+   <div><h3>Measure and inspect</h3><p>Distances, clearances, interference and shape validity, and whether a key or socket can reach each screw.</p><code>min_clearance, check_shape, access_check</code></div>
    <div><h3>Technical drawings</h3><p>Headless TechDraw with views, dimensions, GD&amp;T and title blocks, exported to PDF, SVG or DXF.</p><code>add_projection_group, add_gdt_callout, drawing_gate</code></div>
-   <div><h3>FEM</h3><p>Static, modal, buckling, thermal and nonlinear analysis with CalculiX or Elmer.</p><code>fem_mesh, fem_modal, fem_run_submit, fem_result_probe</code></div>
+   <div><h3>FEM</h3><p>Static, modal, buckling, thermal and nonlinear studies in CalculiX, with contact, bolt preload and several materials. One call solves on two meshes and says whether the answer converged.</p><code>fem_solve, fem_modal, fem_run_submit, fem_result_probe</code></div>
    <div><h3>Hand-calcs and oracles</h3><p>Machine elements, structural, fatigue, thermal and tolerance checks to sanity-test a solve.</p><code>bearing_life, bolted_joint_check, tolerance_stackup</code></div>
-   <div><h3>Multiphysics simulation</h3><p>CFD, conjugate heat transfer, EM, acoustics, FSI, molding, impact, DEM, optics and multibody, as async jobs.</p><code>cfd_external_flow_submit, em_fullwave_submit, job_result</code></div>
+   <div><h3>Multiphysics simulation</h3><p>CFD, heat transfer, EM, acoustics, FSI, molding, impact, DEM, optics and mechanisms, as async jobs. Or bring your own solver deck.</p><code>cfd_external_flow_submit, mechanism_simulate_submit, solve_deck_submit</code></div>
    <div><h3>Specs and optimization</h3><p>Declare a performance spec, sweep a design space, or optimize until every constraint is proven.</p><code>declare_performance, study_submit, optimize_submit</code></div>
-   <div><h3>Manufacturability and cost</h3><p>DFM, molding, sheet metal, CNC time and tolerance-to-cost checks.</p><code>dfm_check, sheet_flat_export, cnc_time_estimate</code></div>
+   <div><h3>Manufacturability and cost</h3><p>DFM for machining, molding, sheet metal and 3D printing, plus CNC time and tolerance-to-cost checks.</p><code>dfm_check, sheet_flat_export, cnc_time_estimate</code></div>
    <div><h3>Design control</h3><p>Part numbers, recipes, variant families, lifecycle, ECOs and versioned interfaces.</p><code>items_new, family_materialize, eco_create</code></div>
    <div><h3>Release packages</h3><p>STEP, drawings, BOM and inspection package with a checksummed manifest, gated before anything is written.</p><code>release_package, fai_report, bom_extract</code></div>
    <div><h3>Rendering and review</h3><p>Multi-view and photoreal renders, plus an opt-in second opinion from Claude's vision.</p><code>render_views, render_photoreal, visual_review</code></div>
@@ -163,7 +163,7 @@ layout: default
   <div class="ghead">
    <div>
     <h2>Solvers standing next to their oracle</h2>
-    <p class="lede">Each animation is real exported geometry with the closed-form or published answer drawn on the same frame. Every one is regenerated by a script in the repo.</p>
+    <p class="lede">Each animation is real exported geometry with the closed-form or published answer drawn on the same frame. Every one is regenerated by a script in the repo. A textbook case only proves so much, so a daily test also asks the solver tools off-textbook questions. <a href="{{ '/blog/2026/12/27/ankusdrive-0-8-0/' | relative_url }}">What its first run found</a> is what 0.8.0 fixes.</p>
    </div>
    <div class="arrows"><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></div>
   </div>
@@ -213,9 +213,9 @@ layout: default
    <ol class="steps">
     <li><h3>Install FreeCAD{% if rel.freecad_supported %} {{ rel.freecad_supported | first }}{% endif %}</h3><p>From <a href="https://www.freecad.org/">freecad.org</a>, into its default location. AnkusDrive finds it on each OS; set <code>ANKUSDRIVE_FREECADCMD</code> if yours lives elsewhere.{% if rel.freecad_supported.size > 1 %} {% assign others = rel.freecad_supported | shift %}{{ others | join: ' and ' }} {% if others.size > 1 %}are{% else %}is{% endif %} supported too; the <a href="https://github.com/gchen19/AnkusDrive/blob/v{{ rel.version }}/README.md#supported-freecad-versions">supported versions table</a> says what is tested on each OS.{% endif %}</p></li>
     <li><h3>Install AnkusDrive</h3>{% if rel.python_min %}<p>Python {{ rel.python_min }} to {{ rel.python_max }}.</p>{% endif %}<pre id="c-pip">pipx install ankusdrive      <span class="c"># or: pip install ankusdrive</span></pre></li>
-    <li><h3>Check it can reach FreeCAD</h3><pre>ankusdrive ping     <span class="c"># → </span><span class="o">ping=pong freecad=1.1.1</span>
+    <li><h3>Check it can reach FreeCAD</h3><pre>ankusdrive ping     <span class="c"># → </span><span class="o">ping=pong freecad=1.1.3</span>
 ankusdrive doctor   <span class="c"># per-item checklist with the fix for each</span></pre></li>
-    <li><h3>Add it to your MCP host</h3><p>Pick your client. After a restart you'll see the <code>ankusdrive__*</code> tools.</p></li>
+    <li><h3>Add it to your MCP host</h3><p>Pick your client. After a restart you'll see the <code>ankusdrive__*</code> tools. If you'd rather set it up from inside FreeCAD, the <a href="https://github.com/gchen19/AnkusDrive/tree/main/docs/freecad-addon">AnkusDrive workbench</a> checks the install and writes this entry for Claude Desktop, Claude Code or Cursor.</p></li>
    </ol>
    <div>
     <div class="tabs" role="tablist">
@@ -257,6 +257,7 @@ powershell -ExecutionPolicy Bypass -File scripts\install-core.ps1</pre>
      <p>Useful switches: <code>-Extras mbd,fluids</code> for pip-wheel solvers, <code>-Persist</code> to save the FreeCAD path where GUI hosts can see it.</p>
     </div>
     <div class="note"><b>Keep context lean.</b> All {% if rel.tools_total %}{{ rel.tools_total }} {% endif %}tool definitions together come to well over 100k tokens. Set <code>ANKUSDRIVE_TOOLSETS=drawings,fem,simulation</code> (core is always on) to load only what you need. The Claude Desktop extension starts with core, drawings and fem{% if rel.tools_bundle %}, {{ rel.tools_bundle }} tools{% endif %}.</div>
+    <div class="note"><b>No FreeCAD?</b> The hand calculations and manufacturing checks that need no geometry also run as an MCP server of their own: <code>uvx ankusdrive-analysis mcp</code>.</div>
    </div>
   </div>
  </div>
@@ -271,15 +272,17 @@ powershell -ExecutionPolicy Bypass -File scripts\install-core.ps1</pre>
     <thead><tr><th>Families</th><th class="hide-s">Solver</th><th>macOS</th><th>Linux</th><th>Windows</th></tr></thead>
     <tbody>
      <tr><td>Structural FEM</td><td class="hide-s">CalculiX, bundled with FreeCAD</td><td class="n"><span class="pill nat">Native</span></td><td class="n"><span class="pill nat">Native</span></td><td class="n"><span class="pill nat">Native</span></td></tr>
-     <tr><td>Multibody, topology, optics, fluids</td><td class="hide-s">pip wheels via extras</td><td class="n"><span class="pill nat">Native</span></td><td class="n"><span class="pill nat">Native</span></td><td class="n"><span class="pill nat">Native</span></td></tr>
+     <tr><td>Drop impact, mold filling, sound radiation, ray tracing</td><td class="hide-s">Built in, nothing to install</td><td class="n"><span class="pill nat">Native</span></td><td class="n"><span class="pill nat">Native</span></td><td class="n"><span class="pill nat">Native</span></td></tr>
+     <tr><td>Mechanisms, topology, lens design, fluids</td><td class="hide-s">pip wheels via extras: MuJoCo, solidspy, optiland, CoolProp</td><td class="n"><span class="pill nat">Native</span></td><td class="n"><span class="pill nat">Native</span></td><td class="n"><span class="pill nat">Native</span></td></tr>
+     <tr><td>Flexible links, EM cavities, magnets</td><td class="hide-s">pip wheels via extras: Exudyn, NGSolve</td><td class="n"><span class="pill ct">Untested</span></td><td class="n"><span class="pill nat">Native</span></td><td class="n"><span class="pill ct">Untested</span></td></tr>
      <tr><td>Internal-flow CFD, 3D-print slicing</td><td class="hide-s">SU2, PrusaSlicer</td><td class="n"><span class="pill nat">Native</span></td><td class="n"><span class="pill nat">Native</span></td><td class="n"><span class="pill nat">Native</span></td></tr>
-     <tr><td>Transient thermal</td><td class="hide-s">Elmer</td><td class="n"><span class="pill ct">Container</span></td><td class="n"><span class="pill nat">Native</span></td><td class="n"><span class="pill nat">Native</span></td></tr>
-     <tr><td>CFD, FSI, injection molding</td><td class="hide-s">OpenFOAM, preCICE, openInjMoldSim</td><td class="n"><span class="pill ct">Container</span></td><td class="n"><span class="pill nat">Native</span></td><td class="n"><span class="pill ct">WSL</span></td></tr>
-     <tr><td>Granular, full-wave EM, acoustics</td><td class="hide-s">YADE, openEMS, Bempp</td><td class="n"><span class="pill ct">Container</span></td><td class="n"><span class="pill nat">Native</span></td><td class="n"><span class="pill ct">WSL</span></td></tr>
+     <tr><td>Heat, DC current, electrostatics</td><td class="hide-s">Elmer</td><td class="n"><span class="pill ct">Container</span></td><td class="n"><span class="pill nat">Native</span></td><td class="n"><span class="pill nat">Native</span></td></tr>
+     <tr><td>CFD, FSI, two-phase mold filling</td><td class="hide-s">OpenFOAM, preCICE, openInjMoldSim</td><td class="n"><span class="pill ct">Container</span></td><td class="n"><span class="pill nat">Native</span></td><td class="n"><span class="pill ct">WSL</span></td></tr>
+     <tr><td>Granular, full-wave EM</td><td class="hide-s">YADE, openEMS</td><td class="n"><span class="pill ct">Container</span></td><td class="n"><span class="pill nat">Native</span></td><td class="n"><span class="pill ct">WSL</span></td></tr>
     </tbody>
    </table>
   </div>
-  <p class="lede" style="font-size:15px">On a Mac the Linux solvers run in a signed, multi-arch container (native on Apple Silicon): <code>docker pull ghcr.io/gchen19/ankusdrive-solvers</code>, then <code>ankusdrive doctor --verify-image</code>. Full setup is in the <a href="https://github.com/gchen19/AnkusDrive#macos-quickstart--solvers-in-a-container">README</a> and <a href="https://github.com/gchen19/AnkusDrive/blob/main/docs/WINDOWS.md">Windows guide</a>.</p>
+  <p class="lede" style="font-size:15px">Untested means the wheels exist for that system but AnkusDrive hasn't been run with them there yet; NGSolve has none for Linux on ARM. On a Mac the Linux solvers run in a signed, multi-arch container (native on Apple Silicon): <code>docker pull ghcr.io/gchen19/ankusdrive-solvers</code>, then <code>ankusdrive doctor --verify-image</code>. Full setup is in the <a href="https://github.com/gchen19/AnkusDrive#macos-quickstart--solvers-in-a-container">README</a> and <a href="https://github.com/gchen19/AnkusDrive/blob/main/docs/WINDOWS.md">Windows guide</a>.</p>
  </div>
 </section>
 

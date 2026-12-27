@@ -3,8 +3,8 @@ title: "Can Claude make engineering drawings from a CAD model?"
 description: "Yes. Claude can make a dimensioned drawing from a FreeCAD model, export it as DXF, PDF or SVG, and check whether a shop could make the part from it."
 answer: "Yes. Connected to <a href='https://www.freecad.org/'>FreeCAD</a> through AnkusDrive, Claude can lay out front, top, right and section views, add dimensions, tolerances and a title block, and export DXF. PDF and SVG need two extra packages. The step worth adding is the check: ask whether every size and position is on the sheet, because automatic dimensions rarely cover everything."
 order: 6
-version: "0.6.0"
-checked: 2026-12-21
+version: "0.8.0"
+checked: 2026-12-27
 credits:
   - "[FreeCAD](https://www.freecad.org/) is written by the FreeCAD community and is under the LGPL. The drawings are made with its TechDraw workbench, which isn't related to the company TechDraw AI."
   - "ReportLab is by Andy Robinson, Robin Becker, the ReportLab team and its community. svglib is by Dinu Gherman."
@@ -37,7 +37,7 @@ The plate passes once it has 11 dimensions: length, width, height, four diameter
 
 DXF works straight away. It carries the views and dimensions but not the title block text.
 
-PDF and SVG need [ReportLab](https://www.reportlab.com/) and [svglib](https://github.com/deeplook/svglib) inside FreeCAD's own Python, not in yours. The [README has the commands](https://github.com/gchen19/AnkusDrive/blob/v0.6.0/README.md#drawing-export-pdfsvg) for each system.
+PDF and SVG need [ReportLab](https://www.reportlab.com/) and [svglib](https://github.com/deeplook/svglib) inside FreeCAD's own Python, not in yours. The [README has the commands](https://github.com/gchen19/AnkusDrive/blob/v0.8.0/README.md#drawing-export-pdfsvg) for each system.
 
 ## Before you send it to a shop
 

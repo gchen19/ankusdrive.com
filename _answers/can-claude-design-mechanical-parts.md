@@ -3,8 +3,8 @@ title: "Can Claude design mechanical parts in CAD?"
 description: "Yes, for parts you can describe with dimensions, once Claude is connected to a CAD program. What works, what doesn't, and a prompt to try."
 answer: "Yes, if you can describe the part with dimensions and Claude is connected to a CAD program. Through an MCP server such as AnkusDrive, it builds real solids in <a href='https://www.freecad.org/'>FreeCAD</a>, measures them, and saves files you can open, edit or send to a shop. It's much weaker on styled shapes and vague requests, and you still have to check the result."
 order: 3
-version: "0.6.0"
-checked: 2026-12-21
+version: "0.8.0"
+checked: 2026-12-27
 credits:
   - "[FreeCAD](https://www.freecad.org/) is written by the FreeCAD community and is under the LGPL."
   - "[CalculiX](https://www.calculix.de/) is by Guido Dhondt, who wrote the solver used here, and Klaus Wittig."
