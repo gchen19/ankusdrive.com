@@ -167,6 +167,7 @@ pre .o{color:#7FD1C8}
 .tabs button{font:500 15px Inter,sans-serif;background:none;border:0;border-bottom:2px solid transparent;color:var(--soft);padding:10px 12px;cursor:pointer;min-height:44px;margin-bottom:-1px}
 .tabs button[aria-selected=true]{color:var(--ink);border-color:var(--teal)}
 .panel{padding-top:18px;display:grid;gap:12px}
+.panel[hidden]{display:none}
 .panel p{color:var(--soft);font-size:15px}
 .panel h3{margin-top:6px}
 .note{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:14.5px;color:var(--soft);margin-top:24px}

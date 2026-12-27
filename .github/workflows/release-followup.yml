@@ -1,0 +1,90 @@
+name: Prepare the release post
+
+# pages.yml already puts a new AnkusDrive release's version, tool counts and
+# summary on the site by itself. This opens a pull request for the part that
+# needs writing: a draft release post made from the release notes, and a to-do
+# list of tool names and links on the site that no longer exist and question
+# pages not yet checked on that release (scripts/release_followup.py).
+#
+# Nothing it does reaches the live site until someone merges, and the draft
+# post stays hidden until its "published: false" line is deleted.
+#
+# It opens one pull request per release: none if the release already has a
+# post, or if one was opened before, even if it was closed.
+#
+# Opening the pull request needs Settings, Actions, General, "Allow GitHub
+# Actions to create and approve pull requests". Without it this opens an issue
+# that links to the branch instead.
+on:
+  repository_dispatch:
+    types: [ankusdrive-release]
+  schedule:
+    - cron: "23 2 * * *"   # daily, in case the dispatch is missing or fails
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: release-followup
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Draft the post and list what is out of date
+        id: draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TMP: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          gh api repos/gchen19/AnkusDrive/releases/latest > "$TMP/rel.json"
+          tag=$(jq -r '.tag_name' "$TMP/rel.json")
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::Unexpected release tag: $tag"; exit 1; }
+          branch="release-post/$tag"
+          git clone -q --depth 1 --branch "$tag" https://github.com/gchen19/AnkusDrive.git "$TMP/ankusdrive"
+          post=$(python3 -I scripts/release_followup.py "$TMP/rel.json" "$TMP/ankusdrive" _posts "$TMP/todo.md" | sed -n 's/^post=//p')
+          cat "$TMP/todo.md" >> "$GITHUB_STEP_SUMMARY"
+          if [ -z "$post" ]; then
+            echo "The site already has a post for $tag."
+            exit 0
+          fi
+          if git ls-remote --exit-code origin "refs/heads/$branch" > /dev/null \
+             || [ "$(gh pr list --state all --head "$branch" --json number --jq length)" != 0 ]; then
+            echo "Already prepared: $branch."
+            exit 0
+          fi
+          # Refresh the committed copy too: it is what a build falls back to when
+          # it can't read the release.
+          mkdir -p "$TMP/tag"
+          cp "$TMP/ankusdrive/"{pyproject.toml,README.md,ankusdrive/toolsets.py} "$TMP/tag/"
+          python3 -I scripts/release_facts.py "$TMP/rel.json" "$TMP/tag" _data/release.json
+          { echo "tag=$tag"; echo "branch=$branch"; echo "post=$post"; } >> "$GITHUB_OUTPUT"
+      - name: Open the pull request
+        if: steps.draft.outputs.post
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TODO: ${{ runner.temp }}/todo.md
+          TAG: ${{ steps.draft.outputs.tag }}
+          BRANCH: ${{ steps.draft.outputs.branch }}
+          POST: ${{ steps.draft.outputs.post }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$BRANCH"
+          git add -- "$POST" _data/release.json
+          git commit -qm "Draft the AnkusDrive $TAG release post"
+          git push -q origin "$BRANCH"
+          title="Write up AnkusDrive $TAG"
+          if ! gh pr create --draft --base main --head "$BRANCH" --title "$title" --body-file "$TODO"; then
+            echo "::warning::Could not open a pull request, so opening an issue. See the top of this workflow for the setting."
+            printf '\nThe draft is on the branch [`%s`](%s/%s/compare/main...%s?expand=1).\n' \
+              "$BRANCH" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$BRANCH" >> "$TODO"
+            gh issue create --title "$title" --body-file "$TODO"
+          fi

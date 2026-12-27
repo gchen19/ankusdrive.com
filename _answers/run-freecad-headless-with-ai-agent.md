@@ -3,8 +3,8 @@ title: "Can an AI agent use FreeCAD without opening the window?"
 description: "Yes. FreeCAD ships a command-line program, and an MCP server can drive it on a laptop, a Linux server, a container or CI with no display."
 answer: "Yes. <a href='https://www.freecad.org/'>FreeCAD</a> comes with a command-line program, <code>freecadcmd</code>, that runs the same modeling, drawing and FEM code with no window. AnkusDrive starts it in the background and gives an agent typed tools on top, so it works on a laptop, a Linux server, in a container or in CI."
 order: 4
-version: "0.6.0"
-checked: 2026-12-21
+version: "0.8.0"
+checked: 2026-12-27
 credits:
   - "[FreeCAD](https://www.freecad.org/) is written by the FreeCAD community and is under the LGPL. <code>freecadcmd</code> is part of it."
   - "[freecad-mcp](https://github.com/neka-nat/freecad-mcp) is by [neka-nat](https://github.com/neka-nat) and its contributors, under the MIT license."
@@ -21,7 +21,7 @@ Ubuntu 24.04 and later have no FreeCAD package, and the snap and flatpak version
 
 ```sh
 git clone https://github.com/gchen19/AnkusDrive.git && cd AnkusDrive
-git checkout v0.6.0
+git checkout v0.8.0
 python3 -m venv .venv && .venv/bin/pip install ankusdrive
 scripts/install-freecad-appimage.sh
 ```

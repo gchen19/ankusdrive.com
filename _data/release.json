@@ -1,13 +1,13 @@
 {
-  "version": "0.6.0",
-  "url": "https://github.com/gchen19/AnkusDrive/releases/tag/v0.6.0",
-  "date": "2026-12-09T04:03:39Z",
-  "mcpb": "ankusdrive-0.6.0.mcpb",
-  "summary": "0.6.0 is the release where AnkusDrive stops being lenient. It finishes the rename by deleting the DriftPin shims, turns arbitrary code execution off unless you ask for it, and makes a failed call leave nothing behind: the worker rolls it back, says what kind of failure it was, and a replay now checks the shapes each step built, not just the numbers it returned. It also runs on mcp 2.x and supports FreeCAD 26.3 alongside 1.1.x.",
+  "version": "0.8.0",
+  "url": "https://github.com/gchen19/AnkusDrive/releases/tag/v0.8.0",
+  "date": "2026-12-26T15:19:18Z",
+  "mcpb": "ankusdrive-0.8.0.mcpb",
+  "summary": "This release is about whether the solver tools give the right answer. An audit put off-design engineering questions to every solver family through the MCP server and checked the replies against independent references. Many tools with green tests gave confident wrong answers: they had only ever been asked the textbook case their deck was written for. The faults are fixed, mechanism dynamics has a new engine, and two evaluations now guard the result ([the audit](https://github.com/gchen19/AnkusDrive/blob/v0.8.0/docs/SOLVER_AUDIT.md)). Some defaults and refusals changed; read the \"Changed\" list before upgrading.",
   "python_min": "3.10",
   "python_max": "3.14",
-  "tools_total": 288,
-  "tools_bundle": 115,
+  "tools_total": 295,
+  "tools_bundle": 116,
   "freecad_supported": [
     "1.1.x",
     "26.3"

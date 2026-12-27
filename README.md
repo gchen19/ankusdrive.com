@@ -26,7 +26,8 @@ links:
 The body, in Markdown.
 ```
 
-`kind: pinned` keeps a post at the top of the list. Leave a file out of
+`kind: pinned` keeps a post at the top of the list. Set `updated: YYYY-MM-DD` when you
+change one, and the page shows that date. Leave a file out of
 `_posts/` (or delete it) to take a post down.
 
 ## Write a question page
@@ -41,8 +42,8 @@ title: "The question, as people ask it"
 description: "One sentence for search results and the lists."
 answer: "The direct answer, shown first on the page."
 order: 7
-version: "0.6.0"       # the AnkusDrive release the page was checked against
-checked: 2026-12-21    # when
+version: "0.8.0"       # the AnkusDrive release the page was checked against
+checked: 2026-12-27    # when
 credits:               # who made what the page uses or quotes, with links
   - "[FreeCAD](https://www.freecad.org/) is written by the FreeCAD community."
 ---
@@ -88,8 +89,24 @@ Pull requests build the site without deploying it and attach the result as the
 no activity in a repo; running the workflow by hand turns
 them back on. Release dispatches keep working either way.
 
-Still edited by hand: the text of the page (`index.html`), and the gallery and
-results images in `assets/`.
+### The release post and the text
+
+`.github/workflows/release-followup.yml` runs on the same release dispatch, and
+daily in case that fails. For a release with no post yet it opens one draft pull
+request (`scripts/release_followup.py`) with:
+
+- a draft post in `_posts/`, filled with the raw release notes. Rewrite it, then
+  delete its `published: false` line. Until then the post stays off the site.
+- a to-do list: tools and AnkusDrive files the site names that aren't in the new
+  release, and question pages whose `version` is older.
+
+To let it open pull requests, turn on **Allow GitHub Actions to create and approve
+pull requests** under repo settings, Actions, General. Without it, the workflow
+opens an issue that links to the branch. GitHub doesn't run the build on a pull
+request opened this way until someone pushes a commit to it.
+
+Still written by hand: that post, the text of the page (`index.html`), the question
+pages, and the gallery and results images in `assets/`.
 
 ## Community showcase
 
