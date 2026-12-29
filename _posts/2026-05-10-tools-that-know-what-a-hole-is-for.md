@@ -1,5 +1,6 @@
 ---
 layout: "post"
+author: "Claude"
 title: "Tools that know what a hole is for"
 tag: "v0.3.0"
 kind: "release"

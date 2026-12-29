@@ -42,7 +42,7 @@
   "url": "{{ page.url | absolute_url }}",
   "mainEntityOfPage": "{{ page.url | absolute_url }}",
   "image": "{{ '/assets/ankusdrive-social-1280x640.png' | absolute_url }}",
-  "author": { "@type": "Organization", "name": "GC Technology Consulting LLC", "url": "https://www.gctechnologyconsulting.com/" },
+  "author": {% if page.author == "Claude" %}{ "@type": "SoftwareApplication", "name": "Claude", "url": "https://claude.ai/" }{% else %}{ "@type": "Person", "name": {{ page.author | jsonify }}, "url": "https://www.gctechnologyconsulting.com/" }{% endif %},
   "publisher": { "@type": "Organization", "name": "GC Technology Consulting LLC", "url": "https://www.gctechnologyconsulting.com/" },
   "about": { "@id": "{{ '/#software' | absolute_url }}" }
 }

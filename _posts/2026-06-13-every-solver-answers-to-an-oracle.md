@@ -1,5 +1,6 @@
 ---
 layout: "post"
+author: "Claude"
 title: "Every solver answers to an oracle"
 tag: "v0.4.0"
 kind: "release"

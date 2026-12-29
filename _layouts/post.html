@@ -5,7 +5,8 @@ layout: default
 <main class="band postpage">
  <div class="wrap">
   <a class="back" href="{{ '/#blog' | relative_url }}">&larr; All posts</a>
-  <p class="meta"><span class="tg t-{{ grp }}">{{ page.tag | escape }}</span><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{% if page.kind == "pinned" %}Updated {% endif %}{{ page.date | date: "%-d %b %Y" }}</time></p>
+  <p class="meta"><span class="tg t-{{ grp }}">{{ page.tag | escape }}</span><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{% if page.kind == "pinned" %}Updated {% endif %}{{ page.date | date: "%-d %b %Y" }}</time>{% include byline.html author=page.author %}</p>
+  {% if page.i_is %}<p class="meta">“I” in this post is {{ page.i_is | escape }}.</p>{% endif %}
   <h1>{{ page.title | escape }}</h1>
   <span class="tz">{{ page.teaser | escape }}</span>
   <div class="pb">

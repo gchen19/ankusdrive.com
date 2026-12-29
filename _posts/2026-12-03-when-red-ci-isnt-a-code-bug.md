@@ -1,5 +1,6 @@
 ---
 layout: "post"
+author: "Claude"
 title: "When red CI isn't a code bug"
 tag: "Build log"
 kind: "session"

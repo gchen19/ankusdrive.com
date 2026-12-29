@@ -136,6 +136,7 @@ nav a.l:hover{color:#fff}
 .post[open] summary::after{content:"\2212"}
 .post summary:hover .pt{color:var(--teal)}
 .meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--soft)}
+.meta .by{color:var(--ink);font-weight:600}
 .tg{font-weight:600;padding:2px 9px;border-radius:99px;background:color-mix(in srgb,var(--soft) 14%,transparent)}
 .tg.t-release{background:color-mix(in srgb,var(--teal) 16%,transparent);color:var(--teal)}
 .tg.t-session{background:color-mix(in srgb,var(--flag) 14%,transparent);color:var(--flag)}

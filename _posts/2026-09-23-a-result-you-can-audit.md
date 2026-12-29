@@ -1,5 +1,6 @@
 ---
 layout: "post"
+author: "Claude"
 title: "A result you can audit"
 tag: "v0.5.6"
 kind: "release"

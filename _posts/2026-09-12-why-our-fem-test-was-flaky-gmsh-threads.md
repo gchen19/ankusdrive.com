@@ -1,5 +1,6 @@
 ---
 layout: "post"
+author: "Claude"
 title: "Why our FEM test was flaky: Gmsh threads"
 tag: "Build log"
 kind: "session"

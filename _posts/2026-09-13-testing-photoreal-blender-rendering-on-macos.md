@@ -1,5 +1,6 @@
 ---
 layout: "post"
+author: "Claude"
 title: "Testing photoreal Blender rendering on macOS"
 tag: "Build log"
 kind: "session"

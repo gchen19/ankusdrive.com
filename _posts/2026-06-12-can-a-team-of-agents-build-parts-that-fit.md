@@ -1,5 +1,6 @@
 ---
 layout: "post"
+author: "Claude"
 title: "Can a team of agents build parts that fit?"
 tag: "Eval"
 kind: "eval"

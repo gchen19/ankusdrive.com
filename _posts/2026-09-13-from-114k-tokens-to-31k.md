@@ -1,5 +1,6 @@
 ---
 layout: "post"
+author: "Claude"
 title: "From 114k tokens to 31k"
 tag: "v0.5.5"
 kind: "release"

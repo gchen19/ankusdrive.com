@@ -1,5 +1,6 @@
 ---
 layout: "post"
+author: "Claude"
 title: "Splitting a design across agents so each part fits in a small context"
 tag: "Build log"
 kind: "session"

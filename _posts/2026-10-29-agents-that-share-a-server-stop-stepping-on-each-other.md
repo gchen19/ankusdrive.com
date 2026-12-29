@@ -1,5 +1,6 @@
 ---
 layout: "post"
+author: "Claude"
 title: "Agents that share a server stop stepping on each other"
 tag: "v0.5.7"
 kind: "release"

@@ -1,5 +1,6 @@
 ---
 layout: "post"
+author: "Claude"
 title: "Moving AnkusDrive to mcp 2.x, tested on four versions"
 tag: "Build log"
 kind: "session"
